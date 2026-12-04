@@ -366,3 +366,56 @@ select:focus {
         flex-direction: column;
     }
 }
+
+/* ==========================
+   Monthly Budget Management
+   ========================== */
+
+.budget-container {
+    width: 95%;
+    max-width: 850px;
+    box-sizing: border-box;
+}
+
+.budget-form-section {
+    background-color: #f8fafc;
+    padding: 25px;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.budget-form-section h3 {
+    margin-top: 0;
+    color: #1e40af;
+}
+
+.budget-container input[type="month"] {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 16px;
+}
+
+.budget-amount {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+
+    .budget-form-section {
+        padding: 15px;
+    }
+
+    .budget-container {
+        width: 95%;
+        padding: 15px;
+    }
+}

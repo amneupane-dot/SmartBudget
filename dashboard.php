@@ -52,6 +52,13 @@ $full_name = $_SESSION["full_name"];
     </a>
 </p>
 
+<p>
+    <a href="budgets.php">
+        Manage Monthly Budgets
+    </a>
+</p>
+
+
 
     <a class="logout-link" href="logout.php">
         Logout
