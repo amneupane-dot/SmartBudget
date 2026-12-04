@@ -1,18 +1,21 @@
-
 <?php
 session_start();
 require_once "db.php";
 
-// Check if the user is logged in
+// Check if user is logged in
 if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
     exit;
 }
 
-// Get the logged-in user's ID
 $user_id = $_SESSION["user_id"];
 
-// Get this user's transactions from MySQL
+// Create security token
+if (empty($_SESSION["csrf_token"])) {
+    $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
+}
+
+// Get user's transactions
 $sql = "SELECT
             t.transaction_id,
             t.amount,
@@ -24,9 +27,8 @@ $sql = "SELECT
         INNER JOIN categories c
             ON t.category_id = c.category_id
         WHERE t.user_id = ?
-        ORDER BY
-            t.transaction_date DESC,
-            t.transaction_id DESC";
+        ORDER BY t.transaction_date DESC,
+                 t.transaction_id DESC";
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute([$user_id]);
@@ -39,6 +41,7 @@ $transactions = $stmt->fetchAll();
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -49,13 +52,29 @@ $transactions = $stmt->fetchAll();
 
 <body>
 
-<div class="container">
+<div class="container history-container">
 
     <h1>SmartBudget</h1>
 
     <h2>Transaction History</h2>
 
-    <p>Here are all your saved transactions.</p>
+    <p>View and manage your income and expenses.</p>
+
+    <?php if (isset($_GET["updated"])): ?>
+
+        <p class="success">
+            Transaction updated successfully!
+        </p>
+
+    <?php endif; ?>
+
+    <?php if (isset($_GET["deleted"])): ?>
+
+        <p class="success">
+            Transaction deleted successfully!
+        </p>
+
+    <?php endif; ?>
 
     <?php if (count($transactions) == 0): ?>
 
@@ -74,6 +93,7 @@ $transactions = $stmt->fetchAll();
                         <th>Category</th>
                         <th>Description</th>
                         <th>Amount</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -84,53 +104,67 @@ $transactions = $stmt->fetchAll();
                     <tr>
 
                         <td>
-                            <?php
-                            echo htmlspecialchars(
+                            <?php echo htmlspecialchars(
                                 $transaction["transaction_date"]
-                            );
-                            ?>
+                            ); ?>
                         </td>
 
                         <td>
-                            <?php
-                            echo htmlspecialchars(
+                            <?php echo htmlspecialchars(
                                 ucfirst($transaction["category_type"])
-                            );
-                            ?>
+                            ); ?>
                         </td>
 
                         <td>
-                            <?php
-                            echo htmlspecialchars(
+                            <?php echo htmlspecialchars(
                                 $transaction["category_name"]
-                            );
-                            ?>
+                            ); ?>
                         </td>
 
                         <td>
-                            <?php
-                            echo htmlspecialchars(
+                            <?php echo htmlspecialchars(
                                 $transaction["description"] ?? ""
-                            );
-                            ?>
+                            ); ?>
                         </td>
 
                         <td class="<?php
-                            echo $transaction["category_type"]
-                                == "income"
+                            echo $transaction["category_type"] == "income"
                                 ? "income-amount"
                                 : "expense-amount";
                         ?>">
 
                             <?php
-                            echo $transaction["category_type"]
-                                == "income" ? "+" : "-";
+                            echo $transaction["category_type"] == "income"
+                                ? "+" : "-";
 
                             echo "$" . number_format(
-                                (float)$transaction["amount"],
-                                2
+                                (float)$transaction["amount"], 2
                             );
                             ?>
+
+                        </td>
+
+                        <td>
+
+                            <!-- Edit button -->
+
+                            <a class="edit-btn"
+                               href="edit_transaction.php?id=<?php
+                                   echo (int)$transaction["transaction_id"];
+                               ?>">
+                                Edit
+                            </a>
+
+                            <!-- Delete button -->
+
+                            <button
+                                type="button"
+                                class="delete-btn"
+                                onclick="openDeleteModal(
+                                    <?php echo (int)$transaction["transaction_id"]; ?>
+                                )">
+                                Delete
+                            </button>
 
                         </td>
 
@@ -159,6 +193,81 @@ $transactions = $stmt->fetchAll();
     </p>
 
 </div>
+
+
+<!-- Custom Delete Confirmation -->
+
+<dialog id="deleteModal"
+        class="delete-modal"
+        aria-labelledby="deleteTitle"
+        aria-describedby="deleteDescription">
+
+    <div class="delete-icon">!</div>
+
+    <h2 id="deleteTitle">
+        Delete Transaction?
+    </h2>
+
+    <p id="deleteDescription">
+        Are you sure you want to delete this transaction?
+        This action cannot be undone.
+    </p>
+
+    <form action="delete_transaction.php" method="POST">
+
+        <input type="hidden"
+               name="transaction_id"
+               id="deleteTransactionId">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="<?php echo htmlspecialchars(
+                   $_SESSION["csrf_token"]
+               ); ?>">
+
+        <div class="modal-buttons">
+
+            <button type="button"
+                    class="cancel-btn"
+                    onclick="closeDeleteModal()"
+                    autofocus>
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="confirm-delete-btn">
+                Yes, Delete
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- JavaScript for the confirmation window -->
+
+<script>
+
+    const deleteModal =
+        document.getElementById("deleteModal");
+
+    function openDeleteModal(transactionId) {
+
+        document.getElementById(
+            "deleteTransactionId"
+        ).value = transactionId;
+
+        deleteModal.showModal();
+    }
+
+    function closeDeleteModal() {
+
+        deleteModal.close();
+    }
+
+</script>
 
 </body>
 </html>
