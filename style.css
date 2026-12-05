@@ -419,3 +419,837 @@ select:focus {
         padding: 15px;
     }
 }
+
+/* ===================================
+   STEP 9.1 - FINANCIAL DASHBOARD
+   =================================== */
+
+.dashboard-body {
+    margin: 0;
+    padding: 0;
+    background-color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+    display: block;
+    min-height: 100vh;
+    height: auto;
+}
+
+.dashboard-container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+    box-sizing: border-box;
+}
+
+
+/* Dashboard Header */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-header h1 {
+    color: #2563eb;
+    font-size: 28px;
+    margin: 0;
+}
+
+.dashboard-logout {
+    background-color: #fee2e2;
+    color: #dc2626;
+    padding: 10px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-logout:hover {
+    background-color: #fecaca;
+}
+
+
+/* Welcome Section */
+
+.dashboard-welcome {
+    margin: 30px 0 20px;
+}
+
+.dashboard-welcome h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #1e293b;
+}
+
+.dashboard-welcome p {
+    color: #64748b;
+    margin-top: 0;
+}
+
+
+/* Month Selection */
+
+.month-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.month-filter label {
+    font-weight: bold;
+    margin: 0;
+}
+
+.month-filter input[type="month"] {
+    width: auto;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background-color: white;
+    font-size: 15px;
+    margin: 0;
+}
+
+.month-filter button {
+    width: auto;
+    margin: 0;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+.month-filter button:hover {
+    background-color: #1d4ed8;
+}
+
+.overview-heading {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+
+/* Financial Summary Cards */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-top: 5px solid #2563eb;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    overflow-wrap: anywhere;
+}
+
+.summary-card p {
+    color: #64748b;
+    font-size: 15px;
+    margin: 0 0 12px;
+    font-weight: bold;
+}
+
+.summary-card h2 {
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+.summary-card span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* Income Card */
+
+.income-card {
+    border-top-color: #16a34a;
+}
+
+.income-card h2 {
+    color: #16a34a;
+}
+
+
+/* Expense Card */
+
+.expense-card {
+    border-top-color: #dc2626;
+}
+
+.expense-card h2 {
+    color: #dc2626;
+}
+
+
+/* Balance Card */
+
+.balance-card {
+    border-top-color: #2563eb;
+}
+
+.positive-balance {
+    color: #2563eb;
+}
+
+.negative-balance {
+    color: #dc2626;
+}
+
+
+/* Budget Card */
+
+.total-budget-card {
+    border-top-color: #7c3aed;
+}
+
+.total-budget-card h2 {
+    color: #7c3aed;
+}
+
+
+/* Dashboard Panels */
+
+.dashboard-panel {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-panel h3 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #1e293b;
+}
+
+.dashboard-panel p {
+    line-height: 1.6;
+}
+
+
+/* Monthly Budget Progress */
+
+.budget-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: 15px;
+}
+
+.budget-progress-track {
+    width: 100%;
+    height: 14px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.budget-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.progress-normal {
+    background-color: #16a34a;
+}
+
+.progress-warning {
+    background-color: #f59e0b;
+}
+
+.progress-danger {
+    background-color: #dc2626;
+}
+
+.budget-status-good {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.budget-status-warning {
+    color: #b45309;
+    font-weight: bold;
+}
+
+.budget-status-danger {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+
+/* Navigation Buttons */
+
+.dashboard-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-action-btn {
+    display: block;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    padding: 17px 12px;
+    border-radius: 9px;
+    transition: background-color 0.2s;
+}
+
+.dashboard-action-btn:hover {
+    background-color: #1d4ed8;
+    color: white;
+}
+
+
+/* Recent Transactions */
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.panel-heading h3 {
+    margin: 0;
+}
+
+.dashboard-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.dashboard-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Footer */
+
+.dashboard-footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    padding: 15px;
+}
+
+
+/* ===================================
+   STEP 9.2 - CATEGORY BUDGET ANALYSIS
+   =================================== */
+
+.analysis-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+
+/* Category Summary Cards */
+
+.analysis-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.analysis-summary {
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.analysis-summary h2 {
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.analysis-summary p {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+}
+
+
+/* Status Colors */
+
+.analysis-good {
+    color: #15803d;
+}
+
+.analysis-warning {
+    color: #b45309;
+}
+
+.analysis-danger {
+    color: #dc2626;
+}
+
+.analysis-summary.analysis-good {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.analysis-summary.analysis-warning {
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+}
+
+.analysis-summary.analysis-danger {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+
+/* Individual Category */
+
+.category-analysis-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.category-analysis-item:last-child {
+    border-bottom: none;
+}
+
+.category-analysis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.category-analysis-header strong {
+    color: #1e293b;
+    font-size: 16px;
+}
+
+.category-analysis-header span {
+    color: #475569;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* Category Progress Bars */
+
+.category-progress-track {
+    width: 100%;
+    height: 12px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.category-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.category-progress-fill.analysis-good {
+    background-color: #16a34a;
+}
+
+.category-progress-fill.analysis-warning {
+    background-color: #f59e0b;
+}
+
+.category-progress-fill.analysis-danger {
+    background-color: #dc2626;
+}
+
+
+/* Remaining Budget Information */
+
+.category-analysis-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.category-analysis-details span:first-child {
+    font-weight: bold;
+}
+
+
+/* Category Status Labels */
+
+.category-status {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+.category-status.analysis-good {
+    background-color: #dcfce7;
+}
+
+.category-status.analysis-warning {
+    background-color: #fef3c7;
+}
+
+.category-status.analysis-danger {
+    background-color: #fee2e2;
+}
+
+
+/* Empty Budget Message */
+
+.analysis-empty {
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.analysis-empty p {
+    color: #64748b;
+}
+
+
+/* Spending Without a Budget */
+
+.unbudgeted-section {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.unbudgeted-section h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #334155;
+    font-size: 17px;
+}
+
+.unbudgeted-section p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.unbudgeted-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.unbudgeted-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    color: #1e293b;
+}
+
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 1000px) {
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-container {
+        width: 94%;
+        margin: 15px auto;
+    }
+
+    .dashboard-header {
+        padding: 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-welcome h2 {
+        font-size: 24px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 15px;
+    }
+
+    .summary-card h2 {
+        font-size: 21px;
+    }
+
+    .summary-card p {
+        font-size: 13px;
+    }
+
+    .dashboard-panel {
+        padding: 15px;
+    }
+
+    .dashboard-actions {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .month-filter {
+        align-items: stretch;
+    }
+
+    .month-filter label {
+        width: 100%;
+    }
+
+    .month-filter input[type="month"] {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .budget-progress-info {
+        font-size: 13px;
+    }
+
+    .analysis-summary-grid {
+        gap: 8px;
+    }
+
+    .analysis-summary {
+        padding: 12px 5px;
+    }
+
+    .analysis-summary h2 {
+        font-size: 24px;
+    }
+
+    .analysis-summary p {
+        font-size: 11px;
+    }
+
+    .category-analysis-header strong {
+        font-size: 14px;
+    }
+
+    .category-analysis-header span {
+        font-size: 13px;
+    }
+
+    .category-analysis-details {
+        font-size: 12px;
+    }
+
+    .unbudgeted-section {
+        padding: 15px;
+    }
+
+    .unbudgeted-total {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analysis-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===================================
+   STEP 10.1 - SPENDING CHARTS
+   =================================== */
+
+.chart-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+
+/* Total Spending */
+
+.chart-total {
+    background-color: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.chart-total span {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.chart-total h2 {
+    color: #2563eb;
+    font-size: 30px;
+    margin: 10px 0 0;
+}
+
+
+/* Chart Layout */
+
+.spending-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.spending-chart-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.spending-chart-card h4 {
+    color: #334155;
+    font-size: 17px;
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+
+/* Chart Size */
+
+.chart-canvas-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+}
+
+
+/* Category Breakdown */
+
+.spending-breakdown {
+    margin-top: 25px;
+}
+
+.spending-breakdown h4 {
+    color: #334155;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.chart-color-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.chart-total-row {
+    background-color: #eff6ff;
+    color: #1e40af;
+    font-weight: bold;
+}
+
+
+/* Empty State */
+
+.chart-empty {
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+}
+
+.chart-empty p {
+    color: #64748b;
+}
+
+
+/* Tablet and Mobile Design */
+
+@media (max-width: 800px) {
+
+    .spending-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .spending-chart-card {
+        padding: 12px;
+    }
+
+    .chart-canvas-container {
+        height: 280px;
+    }
+
+    .chart-total {
+        padding: 15px;
+    }
+
+    .chart-total h2 {
+        font-size: 25px;
+    }
+
+    .spending-chart-card h4 {
+        font-size: 15px;
+    }
+
+}
