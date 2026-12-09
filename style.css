@@ -1253,3 +1253,495 @@ select:focus {
     }
 
 }
+/* Average Monthly Spending */
+
+.average-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.average-period {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.average-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.average-summary-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.average-summary-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.average-summary-card h3 {
+    font-size: 25px;
+    margin: 0;
+}
+
+.average-table-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.average-higher {
+    color: #dc2626;
+}
+
+.average-lower {
+    color: #16a34a;
+}
+
+.average-neutral {
+    color: #64748b;
+}
+
+.average-status {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.average-status.average-higher {
+    background: #fee2e2;
+}
+
+.average-status.average-lower {
+    background: #dcfce7;
+}
+
+.average-status.average-neutral {
+    background: #f1f5f9;
+}
+
+.average-notice {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 20px;
+    color: #1e40af;
+}
+
+.average-notice p {
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.average-note {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.average-table {
+    min-width: 650px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+    .average-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .average-summary-card h3 {
+        font-size: 22px;
+    }
+
+}
+/* Smart Spending Alerts */
+
+.alert-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Summary cards */
+
+.alert-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.alert-summary {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid;
+}
+
+.alert-summary p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.alert-summary h3 {
+    font-size: 30px;
+    margin: 0;
+}
+
+.alert-summary-high {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.alert-summary-high h3 {
+    color: #dc2626;
+}
+
+.alert-summary-warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+}
+
+.alert-summary-warning h3 {
+    color: #d97706;
+}
+
+.alert-summary-normal {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.alert-summary-normal h3 {
+    color: #16a34a;
+}
+
+.alert-summary-new {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.alert-summary-new h3 {
+    color: #2563eb;
+}
+
+/* Individual alert cards */
+
+.spending-alert-card {
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid;
+    border-left: 5px solid;
+}
+
+.spending-alert-card.alert-high {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+}
+
+.spending-alert-card.alert-warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    border-left-color: #d97706;
+}
+
+.spending-alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.spending-alert-header h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.spending-risk-label {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.alert-high .spending-risk-label {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.alert-warning .spending-risk-label {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* Alert details */
+
+.alert-details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.alert-details-grid p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.alert-details-grid strong {
+    font-size: 18px;
+    color: #1e293b;
+}
+
+.alert-recommendation {
+    font-size: 14px;
+    color: #475569;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+/* New spending categories */
+
+.new-spending-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+.new-spending-section h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.new-spending-section p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.new-spending-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.new-spending-row:last-child {
+    border-bottom: none;
+}
+
+/* Information messages */
+
+.alert-information {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.alert-no-problem {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.alert-information p,
+.alert-no-problem p {
+    margin-top: 8px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.spending-alert-note {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 20px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+    .alert-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .alert-details-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .alert-details-grid strong {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .alert-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* Monthly Financial Trends */
+
+.trend-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.trend-period {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* Summary cards */
+
+.trend-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.trend-summary-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.trend-summary-card p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.trend-summary-card h3 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.trend-positive {
+    color: #16a34a !important;
+}
+
+.trend-negative {
+    color: #dc2626 !important;
+}
+
+/* Monthly chart */
+
+.trend-chart-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.trend-chart-card h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.trend-chart-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+/* Monthly breakdown table */
+
+.trend-table-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.trend-table {
+    min-width: 500px;
+}
+
+.trend-table td {
+    padding: 15px;
+}
+
+/* Information messages */
+
+.trend-empty {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    color: #1e40af;
+}
+
+.trend-empty p {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.trend-note {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+#trendChartError {
+    color: #dc2626;
+    font-size: 14px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 900px) {
+
+    .trend-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .trend-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trend-chart-container {
+        height: 280px;
+    }
+
+    .trend-chart-card {
+        padding: 12px;
+    }
+
+    .trend-summary-card h3 {
+        font-size: 22px;
+    }
+
+}
