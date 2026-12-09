@@ -1,5 +1,6 @@
 
 <?php
+
 session_start();
 require_once "db.php";
 
@@ -25,16 +26,13 @@ $selected_month = $_GET["month"] ?? date("Y-m");
 // Validate selected month
 if (
     !is_string($selected_month) ||
-    !preg_match(
-        '/^[1-9]\d{3}-(0[1-9]|1[0-2])$/',
-        $selected_month
-    ) ||
+    !preg_match('/^[1-9]\d{3}-(0[1-9]|1[0-2])$/', $selected_month) ||
     $selected_month > "9999-11"
 ) {
     $selected_month = date("Y-m");
 }
 
-// Start and end dates of selected month
+// Start and end dates
 $start_date = $selected_month . "-01";
 
 $end_date = date(
@@ -53,6 +51,7 @@ $month_name = date(
 // ===================================
 
 $sql = "SELECT
+
             COALESCE(SUM(
                 CASE
                     WHEN c.category_type = 'income'
@@ -88,8 +87,8 @@ $stmt->execute([
 
 $summary = $stmt->fetch();
 
-$total_income = (float)$summary["total_income"];
-$total_expenses = (float)$summary["total_expenses"];
+$total_income = (float) $summary["total_income"];
+$total_expenses = (float) $summary["total_expenses"];
 
 
 // ===================================
@@ -103,7 +102,7 @@ $balance = round(
 
 
 // ===================================
-// 4. Calculate Total Monthly Budget
+// 4. Calculate Monthly Budget
 // ===================================
 
 $sql = "SELECT
@@ -124,7 +123,7 @@ $stmt->execute([
 
 $budget_summary = $stmt->fetch();
 
-$total_budget = (float)$budget_summary["total_budget"];
+$total_budget = (float) $budget_summary["total_budget"];
 
 
 // ===================================
@@ -200,6 +199,7 @@ $stmt->execute([
 ]);
 
 $recent_transactions = $stmt->fetchAll();
+
 ?>
 
 <!DOCTYPE html>
@@ -215,438 +215,504 @@ $recent_transactions = $stmt->fetchAll();
     <title>Dashboard - SmartBudget</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern.css">
 
 </head>
 
-<body class="dashboard-body">
+<body class="dashboard-body modern-body">
 
-<div class="dashboard-container">
+    <!-- Sidebar Navigation -->
 
+    <?php require __DIR__ . "/sidebar.php"; ?>
 
-    <!-- Dashboard Header -->
 
-    <header class="dashboard-header">
+    <!-- Main Dashboard -->
 
-        <h1>SmartBudget</h1>
+    <main class="modern-main">
 
-        <a href="logout.php" class="dashboard-logout">
-            Logout
-        </a>
+        <div class="dashboard-container">
 
-    </header>
 
+            <!-- Modern Header -->
 
-    <!-- Welcome Section -->
+            <div class="modern-topbar">
 
-    <section class="dashboard-welcome">
+                <div>
 
-        <h2>
-            Welcome,
-            <?php echo htmlspecialchars(
-                $full_name,
-                ENT_QUOTES,
-                "UTF-8"
-            ); ?>!
-        </h2>
+                    <p class="modern-breadcrumb">
+                        SmartBudget / Overview
+                    </p>
 
-        <p>
-            Here is your monthly financial overview.
-        </p>
+                    <h1 class="modern-page-title">
+                        Financial Overview
+                    </h1>
 
-    </section>
+                    <p class="modern-page-description">
 
+                        Welcome back,
+                        <?php echo htmlspecialchars($full_name); ?>!
 
-    <!-- Month Selection -->
+                        Here is your financial summary.
 
-    <form method="GET" class="month-filter">
+                    </p>
 
-        <label for="month">
-            Select Month
-        </label>
+                </div>
 
-        <input type="month"
-               name="month"
-               id="month"
-               value="<?php echo htmlspecialchars(
-                   $selected_month
-               ); ?>"
-               required>
+                <div class="modern-date">
 
-        <button type="submit">
-            View Month
-        </button>
-
-    </form>
-
-
-    <h3 class="overview-heading">
-
-        Financial Overview -
-        <?php echo htmlspecialchars($month_name); ?>
-
-    </h3>
-
-
-    <!-- Financial Summary Cards -->
-
-    <div class="summary-grid">
-
-
-        <!-- Income Card -->
-
-        <div class="summary-card income-card">
-
-            <p>Total Income</p>
-
-            <h2>
-                $<?php echo number_format(
-                    $total_income, 2
-                ); ?>
-            </h2>
-
-            <span>Income this month</span>
-
-        </div>
-
-
-        <!-- Expense Card -->
-
-        <div class="summary-card expense-card">
-
-            <p>Total Expenses</p>
-
-            <h2>
-                $<?php echo number_format(
-                    $total_expenses, 2
-                ); ?>
-            </h2>
-
-            <span>Spending this month</span>
-
-        </div>
-
-
-        <!-- Balance Card -->
-
-        <div class="summary-card balance-card">
-
-            <p>Remaining Balance</p>
-
-            <h2 class="<?php
-                echo $balance < 0
-                    ? 'negative-balance'
-                    : 'positive-balance';
-            ?>">
-
-                $<?php echo number_format(
-                    $balance, 2
-                ); ?>
-
-            </h2>
-
-            <span>Income minus expenses</span>
-
-        </div>
-
-
-        <!-- Budget Card -->
-
-        <div class="summary-card total-budget-card">
-
-            <p>Monthly Budget</p>
-
-            <h2>
-                $<?php echo number_format(
-                    $total_budget, 2
-                ); ?>
-            </h2>
-
-            <span>Total planned spending</span>
-
-        </div>
-
-    </div>
-
-
-    <!-- Monthly Budget Progress -->
-
-    <section class="dashboard-panel">
-
-        <h3>Monthly Budget Usage</h3>
-
-        <?php if ($total_budget > 0): ?>
-
-            <div class="budget-progress-info">
-
-                <span>
-
-                    $<?php echo number_format(
-                        $total_expenses, 2
-                    ); ?>
-
-                    spent of
-
-                    $<?php echo number_format(
-                        $total_budget, 2
-                    ); ?>
-
-                </span>
-
-                <strong>
-
-                    <?php echo number_format(
-                        $budget_percentage, 1
-                    ); ?>%
-
-                </strong>
-
-            </div>
-
-
-            <div class="budget-progress-track"
-                 role="progressbar"
-                 aria-label="Monthly budget usage"
-                 aria-valuemin="0"
-                 aria-valuemax="100"
-                 aria-valuenow="<?php
-                     echo round($progress_width, 1);
-                 ?>">
-
-                <div class="budget-progress-fill <?php
-                    echo $progress_class;
-                ?>"
-
-                     style="width: <?php
-                         echo $progress_width;
-                     ?>%;">
+                    <?php echo date("F j, Y"); ?>
 
                 </div>
 
             </div>
 
 
-            <?php if ($remaining_budget < 0): ?>
+            <!-- Month Selection -->
 
-                <p class="budget-status-danger">
+            <form method="GET" class="month-filter">
 
-                    You are over your monthly budget by
+                <label for="month">
+                    Select Month
+                </label>
 
-                    $<?php echo number_format(
-                        abs($remaining_budget), 2
-                    ); ?>.
+                <input type="month"
+                       name="month"
+                       id="month"
+                       value="<?php echo htmlspecialchars(
+                           $selected_month
+                       ); ?>"
+                       required>
 
-                </p>
+                <button type="submit">
+                    View Month
+                </button>
 
-            <?php elseif ($remaining_budget == 0): ?>
+            </form>
 
-                <p class="budget-status-warning">
 
-                    You have reached your monthly
-                    budget limit.
+            <h3 class="overview-heading">
 
-                </p>
+                Financial Overview -
+                <?php echo htmlspecialchars($month_name); ?>
 
-            <?php elseif ($budget_percentage >= 80): ?>
+            </h3>
 
-                <p class="budget-status-warning">
 
-                    Warning! You have only
+            <!-- Financial Summary Cards -->
 
-                    $<?php echo number_format(
-                        $remaining_budget, 2
-                    ); ?>
+            <div class="summary-grid">
 
-                    remaining in your budget.
 
-                </p>
+                <!-- Income Card -->
 
-            <?php else: ?>
+                <div class="summary-card income-card">
 
-                <p class="budget-status-good">
+                    <p>Total Income</p>
 
-                    $<?php echo number_format(
-                        $remaining_budget, 2
-                    ); ?>
+                    <h2>
 
-                    remaining in your monthly budget.
+                        $<?php echo number_format(
+                            $total_income, 2
+                        ); ?>
 
-                </p>
+                    </h2>
 
-            <?php endif; ?>
+                    <span>Income this month</span>
 
-        <?php else: ?>
+                </div>
 
-            <p>
-                You have not set a budget for this month.
-            </p>
 
-            <a href="budgets.php" class="dashboard-link">
+                <!-- Expense Card -->
 
-                Create a Monthly Budget
+                <div class="summary-card expense-card">
 
-            </a>
+                    <p>Total Expenses</p>
 
-        <?php endif; ?>
+                    <h2>
 
-    </section>
+                        $<?php echo number_format(
+                            $total_expenses, 2
+                        ); ?>
 
+                    </h2>
 
-    <!-- Navigation Buttons -->
+                    <span>Spending this month</span>
 
-    <div class="dashboard-actions">
+                </div>
 
-        <a href="add_transaction.php"
-           class="dashboard-action-btn">
 
-            Add Transaction
+                <!-- Balance Card -->
 
-        </a>
+                <div class="summary-card balance-card">
 
-        <a href="transactions.php"
-           class="dashboard-action-btn">
+                    <p>Remaining Balance</p>
 
-            Transaction History
+                    <h2 class="<?php
 
-        </a>
+                        echo $balance < 0
+                            ? 'negative-balance'
+                            : 'positive-balance';
 
-        <a href="budgets.php"
-           class="dashboard-action-btn">
+                    ?>">
 
-            Manage Budgets
+                        $<?php echo number_format(
+                            $balance, 2
+                        ); ?>
 
-        </a>
+                    </h2>
 
-    </div>
+                    <span>Income minus expenses</span>
 
+                </div>
 
-    <!-- Step 9.2: Category Budget Analysis -->
 
-    <?php require __DIR__ . "/budget_analysis.php"; ?>
-   
-    <?php require __DIR__ . "/spending_charts.php"; ?>
+                <!-- Budget Card -->
 
+                <div class="summary-card total-budget-card">
 
-    <!-- Recent Transactions -->
+                    <p>Monthly Budget</p>
 
-    <section class="dashboard-panel">
+                    <h2>
 
-        <div class="panel-heading">
+                        $<?php echo number_format(
+                            $total_budget, 2
+                        ); ?>
 
-            <h3>Recent Transactions</h3>
+                    </h2>
 
-            <a href="transactions.php"
-               class="dashboard-link">
+                    <span>Total planned spending</span>
 
-                View All
-
-            </a>
-
-        </div>
-
-
-        <?php if (count($recent_transactions) == 0): ?>
-
-            <p>
-                No transactions found for this month.
-            </p>
-
-        <?php else: ?>
-
-            <div class="table-wrapper">
-
-                <table class="transaction-table">
-
-                    <thead>
-
-                        <tr>
-                            <th>Date</th>
-                            <th>Category</th>
-                            <th>Description</th>
-                            <th>Amount</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                    <?php foreach (
-                        $recent_transactions as $transaction
-                    ): ?>
-
-                        <tr>
-
-                            <td>
-
-                                <?php echo htmlspecialchars(
-                                    $transaction["transaction_date"]
-                                ); ?>
-
-                            </td>
-
-                            <td>
-
-                                <?php echo htmlspecialchars(
-                                    $transaction["category_name"]
-                                ); ?>
-
-                            </td>
-
-                            <td>
-
-                                <?php echo htmlspecialchars(
-                                    $transaction["description"] ?? ""
-                                ); ?>
-
-                            </td>
-
-                            <td class="<?php
-                                echo $transaction["category_type"]
-                                    == "income"
-                                    ? "income-amount"
-                                    : "expense-amount";
-                            ?>">
-
-                                <?php
-
-                                echo $transaction["category_type"]
-                                    == "income"
-                                    ? "+" : "-";
-
-                                echo "$" . number_format(
-                                    (float)$transaction["amount"],
-                                    2
-                                );
-
-                                ?>
-
-                            </td>
-
-                        </tr>
-
-                    <?php endforeach; ?>
-
-                    </tbody>
-
-                </table>
+                </div>
 
             </div>
 
-        <?php endif; ?>
 
-    </section>
+            <!-- Monthly Budget Progress -->
+
+            <section class="dashboard-panel">
+
+                <h3>Monthly Budget Usage</h3>
+
+                <?php if ($total_budget > 0): ?>
+
+                    <div class="budget-progress-info">
+
+                        <span>
+
+                            $<?php echo number_format(
+                                $total_expenses, 2
+                            ); ?>
+
+                            spent of
+
+                            $<?php echo number_format(
+                                $total_budget, 2
+                            ); ?>
+
+                        </span>
+
+                        <strong>
+
+                            <?php echo number_format(
+                                $budget_percentage, 1
+                            ); ?>%
+
+                        </strong>
+
+                    </div>
 
 
-    <!-- Footer -->
+                    <!-- Progress Bar -->
 
-    <footer class="dashboard-footer">
+                    <div class="budget-progress-track"
+                         role="progressbar"
+                         aria-label="Monthly budget usage"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="<?php
+                             echo round($progress_width, 1);
+                         ?>">
 
-        <p>
-            SmartBudget | Personal Expense and Budget Tracker
-        </p>
+                        <div class="budget-progress-fill <?php
+                            echo $progress_class;
+                        ?>"
 
-    </footer>
+                        style="width: <?php
+                            echo $progress_width;
+                        ?>%;">
 
-</div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Budget Status -->
+
+                    <?php if ($remaining_budget < 0): ?>
+
+                        <p class="budget-status-danger">
+
+                            You are over your monthly budget by
+
+                            $<?php echo number_format(
+                                abs($remaining_budget), 2
+                            ); ?>.
+
+                        </p>
+
+                    <?php elseif ($remaining_budget == 0): ?>
+
+                        <p class="budget-status-warning">
+
+                            You have reached your monthly
+                            budget limit.
+
+                        </p>
+
+                    <?php elseif ($budget_percentage >= 80): ?>
+
+                        <p class="budget-status-warning">
+
+                            Warning! You have only
+
+                            $<?php echo number_format(
+                                $remaining_budget, 2
+                            ); ?>
+
+                            remaining in your budget.
+
+                        </p>
+
+                    <?php else: ?>
+
+                        <p class="budget-status-good">
+
+                            $<?php echo number_format(
+                                $remaining_budget, 2
+                            ); ?>
+
+                            remaining in your monthly budget.
+
+                        </p>
+
+                    <?php endif; ?>
+
+                <?php else: ?>
+
+                    <p>
+                        You have not set a budget for this month.
+                    </p>
+
+                    <a href="budgets.php" class="dashboard-link">
+
+                        Create a Monthly Budget
+
+                    </a>
+
+                <?php endif; ?>
+
+            </section>
+
+
+            <!-- Quick Action Buttons -->
+
+            <div class="dashboard-actions">
+
+                <a href="add_transaction.php"
+                   class="dashboard-action-btn">
+
+                    Add Transaction
+
+                </a>
+
+                <a href="transactions.php"
+                   class="dashboard-action-btn">
+
+                    Transaction History
+
+                </a>
+
+                <a href="budgets.php"
+                   class="dashboard-action-btn">
+
+                    Manage Budgets
+
+                </a>
+
+            </div>
+
+
+            <!-- Budget Analysis -->
+
+            <div id="budget-analysis">
+
+                <?php require __DIR__ . "/budget_analysis.php"; ?>
+
+            </div>
+
+
+            <!-- Spending Charts -->
+
+            <div id="spending-charts">
+
+                <?php require __DIR__ . "/spending_charts.php"; ?>
+
+            </div>
+
+
+            <!-- Average Monthly Spending -->
+
+            <div id="average-spending">
+
+                <?php require __DIR__ . "/average_spending.php"; ?>
+
+            </div>
+
+
+            <!-- Smart Spending Alerts -->
+
+            <div id="spending-alerts">
+
+                <?php require __DIR__ . "/spending_alerts.php"; ?>
+
+            </div>
+
+
+            <!-- Monthly Financial Trends -->
+
+            <div id="monthly-trends">
+
+                <?php require __DIR__ . "/monthly_trends.php"; ?>
+
+            </div>
+
+
+            <!-- Recent Transactions -->
+
+            <section class="dashboard-panel">
+
+                <div class="panel-heading">
+
+                    <h3>Recent Transactions</h3>
+
+                    <a href="transactions.php"
+                       class="dashboard-link">
+
+                        View All
+
+                    </a>
+
+                </div>
+
+
+                <?php if (count($recent_transactions) == 0): ?>
+
+                    <p>
+                        No transactions found for this month.
+                    </p>
+
+                <?php else: ?>
+
+                    <div class="table-wrapper">
+
+                        <table class="transaction-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <?php foreach (
+                                    $recent_transactions as $transaction
+                                ): ?>
+
+                                    <tr>
+
+                                        <td>
+
+                                            <?php echo htmlspecialchars(
+                                                $transaction["transaction_date"]
+                                            ); ?>
+
+                                        </td>
+
+                                        <td>
+
+                                            <?php echo htmlspecialchars(
+                                                $transaction["category_name"]
+                                            ); ?>
+
+                                        </td>
+
+                                        <td>
+
+                                            <?php echo htmlspecialchars(
+                                                $transaction["description"] ?? ""
+                                            ); ?>
+
+                                        </td>
+
+                                        <td class="<?php
+
+                                            echo $transaction["category_type"]
+                                                == "income"
+                                                ? "income-amount"
+                                                : "expense-amount";
+
+                                        ?>">
+
+                                            <?php
+
+                                            echo $transaction["category_type"]
+                                                == "income"
+                                                ? "+" : "-";
+
+                                            echo "$" . number_format(
+                                                (float) $transaction["amount"],
+                                                2
+                                            );
+
+                                            ?>
+
+                                        </td>
+
+                                    </tr>
+
+                                <?php endforeach; ?>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                <?php endif; ?>
+
+            </section>
+
+
+            <!-- Footer -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    SmartBudget | Personal Expense and Budget Tracker
+                </p>
+
+            </footer>
+
+        </div>
+
+    </main>
 
 </body>
-</html>
+
+   </html>

@@ -48,9 +48,30 @@ $transactions = $stmt->fetchAll();
     <title>Transaction History - SmartBudget</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern.css">
 </head>
 
-<body>
+<body class="modern-body">
+
+<?php require __DIR__ . "/sidebar.php"; ?>
+
+<main class="modern-main">
+
+<div class="modern-topbar">
+    <div>
+        <p class="modern-breadcrumb">
+            SmartBudget / Transactions
+        </p>
+
+        <h1 class="modern-page-title">
+            Transaction History
+        </h1>
+
+        <p class="modern-page-description">
+            View and manage your income and expenses.
+        </p>
+    </div>
+</div>
 
 <div class="container history-container">
 
@@ -268,6 +289,6 @@ $transactions = $stmt->fetchAll();
     }
 
 </script>
-
+</main>
 </body>
 </html>

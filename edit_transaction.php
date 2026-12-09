@@ -146,11 +146,31 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Edit Transaction - SmartBudget</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern.css">
 </head>
 
-<body>
+<body class="modern-body">
 
-<div class="container">
+<?php require __DIR__ . "/sidebar.php"; ?>
+
+<main class="modern-main">
+    <div class="modern-topbar">
+    <div>
+        <p class="modern-breadcrumb">
+            SmartBudget / Transactions / Edit
+        </p>
+
+        <h1 class="modern-page-title">
+            Edit Transaction
+        </h1>
+
+        <p class="modern-page-description">
+            Update your existing transaction details.
+        </p>
+    </div>
+</div>
+
+<div class="modern-form-panel">
 
     <h1>SmartBudget</h1>
 
@@ -253,6 +273,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </p>
 
 </div>
-
+</main>
 </body>
 </html>
