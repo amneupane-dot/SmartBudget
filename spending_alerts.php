@@ -1,20 +1,16 @@
-<?php
-
-// Check that historical spending data is available
+<?php 
 if (!isset($average_categories, $history_months)) {
     http_response_code(403);
     exit("Access denied.");
 }
-
-// Store spending alerts
+ 
 $spending_alerts = [];
 $new_spending = [];
 
 $high_risk_count = 0;
 $warning_count = 0;
 $normal_count = 0;
-
-// Only analyse spending when enough history exists
+ 
 if ($history_months >= 3) {
 
     foreach ($average_categories as $category) {
@@ -24,13 +20,11 @@ if ($history_months >= 3) {
         $average = $category["previous_spending"] / 3;
 
         $current = (float) $category["current_spending"];
-
-        // Skip unused categories
+ 
         if ($average == 0 && $current == 0) {
             continue;
         }
-
-        // Check for new spending categories
+ 
         if ($average == 0 && $current > 0) {
 
             $new_spending[] = [
@@ -40,11 +34,9 @@ if ($history_months >= 3) {
 
             continue;
         }
-
-        // Calculate percentage increase
+ 
         $increase = (($current - $average) / $average) * 100;
-
-        // Determine risk level
+ 
         if ($increase >= 100) {
 
             $risk = "High Risk";
@@ -65,8 +57,7 @@ if ($history_months >= 3) {
 
             continue;
         }
-
-        // Save the alert
+ 
         $spending_alerts[] = [
             "name" => $name,
             "average" => $average,
@@ -78,8 +69,7 @@ if ($history_months >= 3) {
         ];
     }
 }
-
-// Sort alerts from highest to lowest increase
+ 
 usort($spending_alerts, function ($a, $b) {
     return $b["increase"] <=> $a["increase"];
 });
@@ -111,8 +101,7 @@ usort($spending_alerts, function ($a, $b) {
         </div>
 
     <?php else: ?>
-
-        <!-- Alert summary -->
+ 
 
         <div class="alert-summary-grid">
 
@@ -157,9 +146,7 @@ usort($spending_alerts, function ($a, $b) {
             </div>
 
         </div>
-
-        <!-- Spending alerts -->
-
+ 
         <?php if (empty($spending_alerts)): ?>
 
             <div class="alert-no-problem">

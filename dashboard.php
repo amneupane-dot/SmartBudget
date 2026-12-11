@@ -5,8 +5,7 @@ session_start();
 require_once "db.php";
 
 date_default_timezone_set("America/Toronto");
-
-// Check if the user is logged in
+ 
 if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
     exit;
@@ -16,14 +15,10 @@ if (!isset($_SESSION["user_id"])) {
 $user_id = $_SESSION["user_id"];
 $full_name = $_SESSION["full_name"] ?? "User";
 
-
-// ===================================
-// 1. Selected Month
-// ===================================
+ 
 
 $selected_month = $_GET["month"] ?? date("Y-m");
-
-// Validate selected month
+ 
 if (
     !is_string($selected_month) ||
     !preg_match('/^[1-9]\d{3}-(0[1-9]|1[0-2])$/', $selected_month) ||
@@ -31,8 +26,7 @@ if (
 ) {
     $selected_month = date("Y-m");
 }
-
-// Start and end dates
+ 
 $start_date = $selected_month . "-01";
 
 $end_date = date(
@@ -44,12 +38,7 @@ $month_name = date(
     "F Y",
     strtotime($start_date)
 );
-
-
-// ===================================
-// 2. Calculate Income and Expenses
-// ===================================
-
+ 
 $sql = "SELECT
 
             COALESCE(SUM(
@@ -89,22 +78,12 @@ $summary = $stmt->fetch();
 
 $total_income = (float) $summary["total_income"];
 $total_expenses = (float) $summary["total_expenses"];
-
-
-// ===================================
-// 3. Calculate Remaining Balance
-// ===================================
-
+ 
 $balance = round(
     $total_income - $total_expenses,
     2
 );
-
-
-// ===================================
-// 4. Calculate Monthly Budget
-// ===================================
-
+ 
 $sql = "SELECT
             COALESCE(SUM(budget_amount), 0)
             AS total_budget
@@ -124,12 +103,7 @@ $stmt->execute([
 $budget_summary = $stmt->fetch();
 
 $total_budget = (float) $budget_summary["total_budget"];
-
-
-// ===================================
-// 5. Calculate Budget Usage
-// ===================================
-
+ 
 $remaining_budget = round(
     $total_budget - $total_expenses,
     2
@@ -142,14 +116,12 @@ if ($total_budget > 0) {
     $budget_percentage =
         ($total_expenses / $total_budget) * 100;
 }
-
-// Keep progress bar between 0 and 100
+ 
 $progress_width = min(
     100,
     max(0, $budget_percentage)
 );
-
-// Determine progress bar color
+ 
 if ($remaining_budget < 0) {
 
     $progress_class = "progress-danger";
@@ -162,12 +134,7 @@ if ($remaining_budget < 0) {
 
     $progress_class = "progress-normal";
 }
-
-
-// ===================================
-// 6. Get Recent Transactions
-// ===================================
-
+ 
 $sql = "SELECT
             t.transaction_id,
             t.amount,
@@ -220,21 +187,14 @@ $recent_transactions = $stmt->fetchAll();
 </head>
 
 <body class="dashboard-body modern-body">
-
-    <!-- Sidebar Navigation -->
-
+ 
     <?php require __DIR__ . "/sidebar.php"; ?>
-
-
-    <!-- Main Dashboard -->
+ 
 
     <main class="modern-main">
 
         <div class="dashboard-container">
-
-
-            <!-- Modern Header -->
-
+ 
             <div class="modern-topbar">
 
                 <div>
@@ -265,10 +225,7 @@ $recent_transactions = $stmt->fetchAll();
                 </div>
 
             </div>
-
-
-            <!-- Month Selection -->
-
+ 
             <form method="GET" class="month-filter">
 
                 <label for="month">
@@ -296,15 +253,11 @@ $recent_transactions = $stmt->fetchAll();
                 <?php echo htmlspecialchars($month_name); ?>
 
             </h3>
-
-
-            <!-- Financial Summary Cards -->
+ 
 
             <div class="summary-grid">
 
-
-                <!-- Income Card -->
-
+         
                 <div class="summary-card income-card">
 
                     <p>Total Income</p>
@@ -320,9 +273,7 @@ $recent_transactions = $stmt->fetchAll();
                     <span>Income this month</span>
 
                 </div>
-
-
-                <!-- Expense Card -->
+ 
 
                 <div class="summary-card expense-card">
 
@@ -339,9 +290,7 @@ $recent_transactions = $stmt->fetchAll();
                     <span>Spending this month</span>
 
                 </div>
-
-
-                <!-- Balance Card -->
+ 
 
                 <div class="summary-card balance-card">
 
@@ -364,10 +313,7 @@ $recent_transactions = $stmt->fetchAll();
                     <span>Income minus expenses</span>
 
                 </div>
-
-
-                <!-- Budget Card -->
-
+ 
                 <div class="summary-card total-budget-card">
 
                     <p>Monthly Budget</p>
@@ -385,9 +331,7 @@ $recent_transactions = $stmt->fetchAll();
                 </div>
 
             </div>
-
-
-            <!-- Monthly Budget Progress -->
+ 
 
             <section class="dashboard-panel">
 
@@ -420,9 +364,7 @@ $recent_transactions = $stmt->fetchAll();
                         </strong>
 
                     </div>
-
-
-                    <!-- Progress Bar -->
+ 
 
                     <div class="budget-progress-track"
                          role="progressbar"
@@ -444,10 +386,7 @@ $recent_transactions = $stmt->fetchAll();
                         </div>
 
                     </div>
-
-
-                    <!-- Budget Status -->
-
+ 
                     <?php if ($remaining_budget < 0): ?>
 
                         <p class="budget-status-danger">
@@ -512,10 +451,7 @@ $recent_transactions = $stmt->fetchAll();
                 <?php endif; ?>
 
             </section>
-
-
-            <!-- Quick Action Buttons -->
-
+ 
             <div class="dashboard-actions">
 
                 <a href="add_transaction.php"
@@ -540,55 +476,41 @@ $recent_transactions = $stmt->fetchAll();
                 </a>
 
             </div>
-
-
-            <!-- Budget Analysis -->
+ 
 
             <div id="budget-analysis">
 
                 <?php require __DIR__ . "/budget_analysis.php"; ?>
 
             </div>
-
-
-            <!-- Spending Charts -->
-
+ 
             <div id="spending-charts">
 
                 <?php require __DIR__ . "/spending_charts.php"; ?>
 
             </div>
-
-
-            <!-- Average Monthly Spending -->
+ 
 
             <div id="average-spending">
 
                 <?php require __DIR__ . "/average_spending.php"; ?>
 
             </div>
-
-
-            <!-- Smart Spending Alerts -->
+ 
 
             <div id="spending-alerts">
 
                 <?php require __DIR__ . "/spending_alerts.php"; ?>
 
             </div>
-
-
-            <!-- Monthly Financial Trends -->
+ 
 
             <div id="monthly-trends">
 
                 <?php require __DIR__ . "/monthly_trends.php"; ?>
 
             </div>
-
-
-            <!-- Recent Transactions -->
-
+ 
             <section class="dashboard-panel">
 
                 <div class="panel-heading">
@@ -697,10 +619,7 @@ $recent_transactions = $stmt->fetchAll();
                 <?php endif; ?>
 
             </section>
-
-
-            <!-- Footer -->
-
+ 
             <footer class="dashboard-footer">
 
                 <p>

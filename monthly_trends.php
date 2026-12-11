@@ -1,18 +1,15 @@
 <?php
-
-// Prevent direct access
+ 
 if (!isset($pdo, $user_id, $start_date, $end_date)) {
     http_response_code(403);
     exit("Access denied.");
 }
-
-// Get the previous six-month period
+ 
 $trend_start = date(
     "Y-m-d",
     strtotime($start_date . " -5 months")
 );
-
-// Get monthly income and expenses
+ 
 $trend_sql = "
     SELECT
         DATE_FORMAT(t.transaction_date, '%Y-%m') AS month,
@@ -50,8 +47,7 @@ $trend_stmt->execute([
 ]);
 
 $trend_results = $trend_stmt->fetchAll();
-
-// Store results by month
+ 
 $trend_data = [];
 
 foreach ($trend_results as $record) {
@@ -61,8 +57,7 @@ foreach ($trend_results as $record) {
         "expenses" => (float) $record["expenses"]
     ];
 }
-
-// Prepare chart data
+ 
 $trend_labels = [];
 $trend_income = [];
 $trend_expenses = [];
@@ -70,8 +65,7 @@ $trend_savings = [];
 
 $trend_total_income = 0;
 $trend_total_expenses = 0;
-
-// Include all six months
+ 
 for ($i = 0; $i < 6; $i++) {
 
     $month_date = strtotime(
@@ -98,12 +92,10 @@ for ($i = 0; $i < 6; $i++) {
 
     $trend_total_expenses += $expenses;
 }
-
-// Calculate total savings
+ 
 $trend_total_savings =
     $trend_total_income - $trend_total_expenses;
-
-// Calculate savings rate
+ 
 $trend_savings_rate = null;
 
 if ($trend_total_income > 0) {
@@ -156,9 +148,7 @@ if ($trend_total_income > 0) {
         </div>
 
     <?php else: ?>
-
-        <!-- Financial summary -->
-
+ 
         <div class="trend-summary-grid">
 
             <div class="trend-summary-card">
@@ -230,8 +220,7 @@ if ($trend_total_income > 0) {
             </div>
 
         </div>
-
-        <!-- Monthly line chart -->
+ 
 
         <div class="trend-chart-card">
 
@@ -249,8 +238,7 @@ if ($trend_total_income > 0) {
             </p>
 
         </div>
-
-        <!-- Monthly breakdown table -->
+ 
 
         <h3 class="trend-table-title">
             Monthly Breakdown
@@ -457,16 +445,13 @@ if ($trend_total_income > 0) {
                 );
             }
 
-            // Reuse Chart.js if already loaded
+      
             if (typeof Chart !== "undefined") {
 
                 drawTrendChart();
 
             } else {
-
-                // Load Chart.js if the previous section
-                // did not load it
-
+ 
                 const script = document.createElement("script");
 
                 script.src =

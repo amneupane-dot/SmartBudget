@@ -4,8 +4,7 @@ session_start();
 require_once "db.php";
 
 date_default_timezone_set("America/Toronto");
-
-// Only logged-in users can access this page
+ 
 if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
     exit;
@@ -16,29 +15,27 @@ $user_id = $_SESSION["user_id"];
 $message = "";
 $error = "";
 
-// Default form values
+
 $category_id = "";
 $amount = "";
 $description = "";
 $date = date("Y-m-d");
 
-// Get the selected transaction type
+
 $selected_type = $_GET["type"] ?? "expense";
 
-// Only allow income or expense
+
 if ($selected_type != "income" && $selected_type != "expense") {
     $selected_type = "expense";
 }
 
-// Create security token
+
 if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
 
 
-// ===================================
-// Save Transaction
-// ===================================
+
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -48,12 +45,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $description = trim($_POST["description"] ?? "");
     $date = $_POST["transaction_date"] ?? "";
 
-    // Keep the selected type after an error
+   
     if ($type == "income" || $type == "expense") {
         $selected_type = $type;
     }
 
-    // Check security token
+   
     if (!hash_equals(
         $_SESSION["csrf_token"],
         $_POST["csrf_token"] ?? ""
@@ -86,7 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     } else {
 
-        // Validate the date
+       
         $date_object = DateTime::createFromFormat(
             "!Y-m-d",
             $date
@@ -101,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         } else {
 
-            // Check that the category matches the type
+            
             $sql = "SELECT category_id FROM categories
                     WHERE category_id = ?
                     AND category_type = ?";
@@ -121,7 +118,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             } else {
 
-                // Insert transaction into MySQL
+               
                 $sql = "INSERT INTO transactions
                         (user_id, category_id, amount,
                          description, transaction_date)
@@ -137,7 +134,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $date
                 ]);
 
-                // Prevent duplicate submission
+               
                 header(
                     "Location: add_transaction.php?success=1&type="
                     . $selected_type
@@ -150,9 +147,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 
-// ===================================
-// Get Categories
-// ===================================
+
 
 $sql = "SELECT * FROM categories
         WHERE category_type = ?
@@ -165,7 +160,7 @@ $stmt->execute([$selected_type]);
 $categories = $stmt->fetchAll();
 
 
-// Success message
+
 if (isset($_GET["success"]) && $_GET["success"] == "1") {
 
     $message = "Transaction added successfully!";
@@ -192,12 +187,11 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
 
 <body class="modern-body">
 
-    <!-- Sidebar -->
+   
 
     <?php require __DIR__ . "/sidebar.php"; ?>
 
-
-    <!-- Main Content -->
+ 
 
     <main class="modern-main">
 
@@ -231,10 +225,9 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
                 </div>
 
             </div>
+  
 
-
-            <!-- Transaction Form -->
-
+ 
             <section class="modern-form-panel">
 
                 <div class="modern-form-heading">
@@ -247,8 +240,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
 
                 </div>
 
-
-                <!-- Success Message -->
+ 
 
                 <?php if ($message != ""): ?>
 
@@ -261,8 +253,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
                 <?php endif; ?>
 
 
-                <!-- Error Message -->
-
+ 
                 <?php if ($error != ""): ?>
 
                     <div class="modern-error" role="alert">
@@ -273,8 +264,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
 
                 <?php endif; ?>
 
-
-                <!-- Transaction Type Buttons -->
+ 
 
                 <label class="modern-field-label">
                     Transaction Type
@@ -324,8 +314,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
                 </div>
 
 
-                <!-- Form -->
-
+ 
                 <form method="POST" class="modern-form">
 
                     <input type="hidden"
@@ -344,7 +333,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
                     <div class="modern-form-grid">
 
 
-                        <!-- Category -->
+                        
 
                         <div class="modern-field">
 
@@ -386,8 +375,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
 
                         </div>
 
-
-                        <!-- Amount -->
+ 
 
                         <div class="modern-field">
 
@@ -411,8 +399,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
 
                         </div>
 
-
-                        <!-- Date -->
+ 
 
                         <div class="modern-field full-width">
 
@@ -432,8 +419,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
 
                         </div>
 
-
-                        <!-- Description -->
+ 
 
                         <div class="modern-field full-width">
 
@@ -462,8 +448,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
 
                     </div>
 
-
-                    <!-- Form Buttons -->
+ 
 
                     <div class="modern-form-actions">
 
@@ -487,8 +472,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
 
             </section>
 
-
-            <!-- Information Panel -->
+ 
 
             <div class="modern-info-panel">
 
@@ -507,8 +491,7 @@ if (isset($_GET["success"]) && $_GET["success"] == "1") {
 
             </div>
 
-
-            <!-- Footer -->
+ 
 
             <footer class="dashboard-footer">
 

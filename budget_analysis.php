@@ -1,17 +1,11 @@
 
 <?php
-
-// Prevent direct access to this file
+ 
 if (!isset($pdo, $user_id, $start_date, $end_date)) {
     http_response_code(403);
     exit("Access denied.");
 }
-
-
-// ===================================
-// 1. Get spending and budgets
-// ===================================
-
+ 
 $sql = "SELECT
             c.category_id,
             c.category_name,
@@ -54,13 +48,7 @@ $stmt->execute([
     $end_date
 ]);
 
-$category_analysis = $stmt->fetchAll();
-
-
-// ===================================
-// 2. Prepare category statistics
-// ===================================
-
+$category_analysis = $stmt->fetchAll(); 
 $budgeted_categories = [];
 $unbudgeted_categories = [];
 
@@ -69,17 +57,13 @@ $near_limit_count = 0;
 $over_budget_count = 0;
 
 $total_unbudgeted_spending = 0;
-
-
-// ===================================
-// 3. Analyze each expense category
-// ===================================
-
+ 
+ 
 foreach ($category_analysis as $category) {
 
     $spent = (float)$category["total_spent"];
 
-    // Check if a budget exists
+   
     if (
         $category["budget_amount"] !== null &&
         (float)$category["budget_amount"] > 0
@@ -91,11 +75,9 @@ foreach ($category_analysis as $category) {
 
         $percentage = ($spent / $limit) * 100;
 
-        // Keep progress bar below or equal to 100%
+       
         $bar_width = min(100, max(0, $percentage));
-
-
-        // Determine spending status
+ 
 
         if ($remaining < 0) {
 
@@ -125,9 +107,7 @@ foreach ($category_analysis as $category) {
 
             $within_budget_count++;
         }
-
-
-        // Save category information
+ 
 
         $budgeted_categories[] = [
             "name" => $category["category_name"],
@@ -141,9 +121,7 @@ foreach ($category_analysis as $category) {
         ];
 
     } elseif ($spent > 0) {
-
-        // Category has spending but no budget
-
+ 
         $unbudgeted_categories[] = [
             "name" => $category["category_name"],
             "spent" => $spent
@@ -155,7 +133,7 @@ foreach ($category_analysis as $category) {
 
 ?>
 
-<!-- Spending vs. Budget Section -->
+
 
 <section class="dashboard-panel">
 
@@ -176,9 +154,7 @@ foreach ($category_analysis as $category) {
         Compare your actual spending with your monthly
         budget for each expense category.
     </p>
-
-
-    <!-- Category Status Summary -->
+ 
 
     <div class="analysis-summary-grid">
 
@@ -214,9 +190,7 @@ foreach ($category_analysis as $category) {
 
     </div>
 
-
-    <!-- Budgeted Categories -->
-
+ 
     <?php if (count($budgeted_categories) == 0): ?>
 
         <div class="analysis-empty">
@@ -241,7 +215,7 @@ foreach ($category_analysis as $category) {
 
             <div class="category-analysis-item">
 
-                <!-- Category and Amount -->
+            
 
                 <div class="category-analysis-header">
 
@@ -269,8 +243,7 @@ foreach ($category_analysis as $category) {
 
                 </div>
 
-
-                <!-- Category Progress Bar -->
+ 
 
                 <div class="category-progress-track"
 
@@ -301,9 +274,6 @@ foreach ($category_analysis as $category) {
                     </div>
 
                 </div>
-
-
-                <!-- Category Status -->
 
                 <div class="category-analysis-details">
 
@@ -344,10 +314,7 @@ foreach ($category_analysis as $category) {
                     </span>
 
                 </div>
-
-
-                <!-- Status Label -->
-
+ 
                 <span class="category-status <?php
                     echo $item["status_class"];
                 ?>">
@@ -364,8 +331,7 @@ foreach ($category_analysis as $category) {
 
     <?php endif; ?>
 
-
-    <!-- Categories Without Budgets -->
+ 
 
     <?php if (count($unbudgeted_categories) > 0): ?>
 

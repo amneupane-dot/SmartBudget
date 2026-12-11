@@ -1,21 +1,18 @@
 <?php
 session_start();
 require_once "db.php";
-
-// Check if user is logged in
+ 
 if (!isset($_SESSION["user_id"])) {
     header("Location: login.php");
     exit;
 }
 
 $user_id = $_SESSION["user_id"];
-
-// Create security token
+ 
 if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
-
-// Get user's transactions
+ 
 $sql = "SELECT
             t.transaction_id,
             t.amount,
@@ -55,7 +52,7 @@ $transactions = $stmt->fetchAll();
 
 <?php require __DIR__ . "/sidebar.php"; ?>
 
-<main class="modern-main">
+<main class="modern-main transactions-page">
 
 <div class="modern-topbar">
     <div>
@@ -73,13 +70,17 @@ $transactions = $stmt->fetchAll();
     </div>
 </div>
 
-<div class="container history-container">
+<div class="budget-list-panel transaction-list-panel">
 
-    <h1>SmartBudget</h1>
+    <div class="modern-form-heading">
 
-    <h2>Transaction History</h2>
+        <h2>Your Transactions</h2>
 
-    <p>View and manage your income and expenses.</p>
+        <p>View your recorded income and expenses.</p>
+
+    </div>
+
+    
 
     <?php if (isset($_GET["updated"])): ?>
 
@@ -166,18 +167,14 @@ $transactions = $stmt->fetchAll();
                         </td>
 
                         <td>
-
-                            <!-- Edit button -->
-
+ 
                             <a class="edit-btn"
                                href="edit_transaction.php?id=<?php
                                    echo (int)$transaction["transaction_id"];
                                ?>">
                                 Edit
                             </a>
-
-                            <!-- Delete button -->
-
+ 
                             <button
                                 type="button"
                                 class="delete-btn"
@@ -201,23 +198,23 @@ $transactions = $stmt->fetchAll();
 
     <?php endif; ?>
 
-    <p>
-        <a href="add_transaction.php">
-            Add New Transaction
-        </a>
-    </p>
+<div class="transaction-page-actions">
 
-    <p>
-        <a href="dashboard.php">
-            Back to Dashboard
-        </a>
-    </p>
+    <a href="dashboard.php"
+       class="modern-cancel-btn">
+        Back to Dashboard
+    </a>
+
+    <a href="add_transaction.php"
+       class="modern-save-btn">
+        + Add Transaction
+    </a>
 
 </div>
 
+</div>
 
-<!-- Custom Delete Confirmation -->
-
+ 
 <dialog id="deleteModal"
         class="delete-modal"
         aria-labelledby="deleteTitle"
@@ -265,10 +262,7 @@ $transactions = $stmt->fetchAll();
     </form>
 
 </dialog>
-
-
-<!-- JavaScript for the confirmation window -->
-
+ 
 <script>
 
     const deleteModal =

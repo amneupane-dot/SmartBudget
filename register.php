@@ -12,8 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = trim($_POST["email"] ?? "");
     $password = $_POST["password"] ?? "";
     $confirm_password = $_POST["confirm_password"] ?? "";
-
-    // Check for empty fields
+ 
     if (
         $full_name == "" ||
         $email == "" ||
@@ -41,9 +40,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $message = "Passwords do not match.";
 
-    } else {
-
-        // Check whether the email is already registered
+    
         $sql = "SELECT user_id FROM users WHERE email = ?";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$email]);
@@ -53,14 +50,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $message = "This email is already registered.";
 
         } else {
-
-            // Protect the password before saving
+ 
             $hashed_password = password_hash(
                 $password,
                 PASSWORD_DEFAULT
             );
-
-            // Save the new user
+ 
             $sql = "INSERT INTO users
                     (full_name, email, password)
                     VALUES (?, ?, ?)";
@@ -79,9 +74,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 exit;
 
             } catch (PDOException $e) {
-
-                // Handle duplicate email if another
-                // request registered it first
+ 
                 if ($e->getCode() == "23000") {
                     $message = "This email is already registered.";
                 } else {
@@ -103,9 +96,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Register - SmartBudget</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern.css">
 </head>
 
-<body>
+<body class="auth-body">
 
 <div class="container">
 

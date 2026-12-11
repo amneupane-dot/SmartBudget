@@ -1,15 +1,13 @@
 <?php
 
-// Prevent direct access to this file
+
 if (!isset($pdo, $user_id, $start_date, $end_date)) {
     http_response_code(403);
     exit("Access denied.");
 }
-
-// Get the previous three months
+ 
 $history_start = date("Y-m-d", strtotime($start_date . " -3 months"));
-
-// Get historical expense records
+ 
 $history_sql = "
     SELECT COUNT(DISTINCT DATE_FORMAT(t.transaction_date, '%Y-%m')) AS months
     FROM transactions t
@@ -25,7 +23,7 @@ $history_stmt->execute([$user_id, $history_start, $start_date]);
 
 $history_months = (int) $history_stmt->fetchColumn();
 
-// Get spending by category
+ 
 $average_sql = "
     SELECT
         c.category_name,

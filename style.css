@@ -121,9 +121,7 @@ a {
 .logout-link:hover {
     background-color: #b91c1c;
 }
-
-/* Transaction form dropdowns */
-
+ 
 select {
     width: 100%;
     padding: 12px;
@@ -138,8 +136,7 @@ select:focus {
     outline: 2px solid #2563eb;
     outline-offset: 2px;
 }
-
-/* Make transaction dropdowns match other inputs */
+ 
 
 .container select {
     display: block;
@@ -159,9 +156,7 @@ select:focus {
     outline: 2px solid #2563eb;
     outline-offset: 2px;
 }
-
-/* Transaction History Table */
-
+ 
 .table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -199,17 +194,13 @@ select:focus {
     color: #b91c1c;
     font-weight: bold;
 }
-
-/* Wider transaction history page */
-
+ 
 .history-container {
     width: 95%;
     max-width: 1100px;
     box-sizing: border-box;
 }
-
-/* Edit button */
-
+ 
 .edit-btn {
     display: inline-block;
     background-color: #2563eb;
@@ -224,9 +215,7 @@ select:focus {
 .edit-btn:hover {
     background-color: #1d4ed8;
 }
-
-/* Delete button */
-
+ 
 .delete-form {
     display: inline-block;
     margin: 0;
@@ -248,11 +237,7 @@ select:focus {
 .delete-btn:hover {
     background-color: #b91c1c;
 }
-
-/* =================================
-   Custom Delete Confirmation Window
-   ================================= */
-
+ 
 .delete-modal {
     width: 90%;
     max-width: 420px;
@@ -265,16 +250,12 @@ select:focus {
     box-sizing: border-box;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 }
-
-/* Dark background behind popup */
-
+ 
 .delete-modal::backdrop {
     background-color: rgba(15, 23, 42, 0.65);
     backdrop-filter: blur(3px);
 }
-
-/* Warning icon */
-
+ 
 .delete-icon {
     width: 65px;
     height: 65px;
@@ -288,34 +269,26 @@ select:focus {
     font-size: 36px;
     font-weight: bold;
 }
-
-/* Popup heading */
-
+ 
 .delete-modal h2 {
     font-size: 24px;
     color: #1f2937;
     margin: 0 0 15px;
 }
-
-/* Popup description */
-
+ 
 .delete-modal p {
     color: #64748b;
     font-size: 15px;
     line-height: 1.6;
     margin-bottom: 25px;
 }
-
-/* Button layout */
-
+ 
 .modal-buttons {
     display: flex;
     gap: 12px;
     justify-content: center;
 }
-
-/* Cancel button */
-
+ 
 .modal-buttons .cancel-btn {
     flex: 1;
     width: auto;
@@ -333,9 +306,7 @@ select:focus {
 .modal-buttons .cancel-btn:hover {
     background-color: #e2e8f0;
 }
-
-/* Confirm delete button */
-
+ 
 .modal-buttons .confirm-delete-btn {
     flex: 1;
     width: auto;
@@ -353,9 +324,7 @@ select:focus {
 .modal-buttons .confirm-delete-btn:hover {
     background-color: #b91c1c;
 }
-
-/* Mobile responsive popup */
-
+ 
 @media (max-width: 480px) {
 
     .delete-modal {
@@ -366,11 +335,7 @@ select:focus {
         flex-direction: column;
     }
 }
-
-/* ==========================
-   Monthly Budget Management
-   ========================== */
-
+ 
 .budget-container {
     width: 95%;
     max-width: 850px;
@@ -419,11 +384,7 @@ select:focus {
         padding: 15px;
     }
 }
-
-/* ===================================
-   STEP 9.1 - FINANCIAL DASHBOARD
-   =================================== */
-
+ 
 .dashboard-body {
     margin: 0;
     padding: 0;
@@ -442,9 +403,7 @@ select:focus {
     box-sizing: border-box;
 }
 
-
-/* Dashboard Header */
-
+ 
 .dashboard-header {
     display: flex;
     justify-content: space-between;
@@ -473,10 +432,7 @@ select:focus {
 .dashboard-logout:hover {
     background-color: #fecaca;
 }
-
-
-/* Welcome Section */
-
+ 
 .dashboard-welcome {
     margin: 30px 0 20px;
 }
@@ -491,10 +447,7 @@ select:focus {
     color: #64748b;
     margin-top: 0;
 }
-
-
-/* Month Selection */
-
+ 
 .month-filter {
     display: flex;
     align-items: center;
@@ -537,10 +490,7 @@ select:focus {
     font-size: 20px;
     margin-bottom: 18px;
 }
-
-
-/* Financial Summary Cards */
-
+ 
 .summary-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -573,10 +523,7 @@ select:focus {
     font-size: 13px;
     color: #64748b;
 }
-
-
-/* Income Card */
-
+ 
 .income-card {
     border-top-color: #16a34a;
 }
@@ -584,10 +531,7 @@ select:focus {
 .income-card h2 {
     color: #16a34a;
 }
-
-
-/* Expense Card */
-
+ 
 .expense-card {
     border-top-color: #dc2626;
 }
@@ -595,10 +539,7 @@ select:focus {
 .expense-card h2 {
     color: #dc2626;
 }
-
-
-/* Balance Card */
-
+ 
 .balance-card {
     border-top-color: #2563eb;
 }
@@ -610,10 +551,7 @@ select:focus {
 .negative-balance {
     color: #dc2626;
 }
-
-
-/* Budget Card */
-
+ 
 .total-budget-card {
     border-top-color: #7c3aed;
 }
@@ -621,10 +559,7 @@ select:focus {
 .total-budget-card h2 {
     color: #7c3aed;
 }
-
-
-/* Dashboard Panels */
-
+ 
 .dashboard-panel {
     background-color: white;
     padding: 25px;
@@ -642,10 +577,7 @@ select:focus {
 .dashboard-panel p {
     line-height: 1.6;
 }
-
-
-/* Monthly Budget Progress */
-
+ 
 .budget-progress-info {
     display: flex;
     justify-content: space-between;
@@ -696,10 +628,7 @@ select:focus {
     color: #dc2626;
     font-weight: bold;
 }
-
-
-/* Navigation Buttons */
-
+ 
 .dashboard-actions {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -723,10 +652,7 @@ select:focus {
     background-color: #1d4ed8;
     color: white;
 }
-
-
-/* Recent Transactions */
-
+ 
 .panel-heading {
     display: flex;
     justify-content: space-between;
@@ -750,31 +676,20 @@ select:focus {
 .dashboard-link:hover {
     text-decoration: underline;
 }
-
-
-/* Footer */
-
+ 
 .dashboard-footer {
     text-align: center;
     color: #64748b;
     font-size: 13px;
     padding: 15px;
 }
-
-
-/* ===================================
-   STEP 9.2 - CATEGORY BUDGET ANALYSIS
-   =================================== */
-
+ 
 .analysis-description {
     color: #64748b;
     font-size: 14px;
     margin-bottom: 22px;
 }
-
-
-/* Category Summary Cards */
-
+ 
 .analysis-summary-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -798,10 +713,7 @@ select:focus {
     font-weight: bold;
     margin: 0;
 }
-
-
-/* Status Colors */
-
+ 
 .analysis-good {
     color: #15803d;
 }
@@ -828,10 +740,7 @@ select:focus {
     background-color: #fef2f2;
     border: 1px solid #fecaca;
 }
-
-
-/* Individual Category */
-
+ 
 .category-analysis-item {
     padding: 20px 0;
     border-bottom: 1px solid #e2e8f0;
@@ -860,10 +769,7 @@ select:focus {
     font-size: 14px;
     font-weight: bold;
 }
-
-
-/* Category Progress Bars */
-
+ 
 .category-progress-track {
     width: 100%;
     height: 12px;
@@ -889,10 +795,7 @@ select:focus {
 .category-progress-fill.analysis-danger {
     background-color: #dc2626;
 }
-
-
-/* Remaining Budget Information */
-
+ 
 .category-analysis-details {
     display: flex;
     justify-content: space-between;
@@ -906,10 +809,7 @@ select:focus {
 .category-analysis-details span:first-child {
     font-weight: bold;
 }
-
-
-/* Category Status Labels */
-
+ 
 .category-status {
     display: inline-block;
     font-size: 12px;
@@ -930,10 +830,7 @@ select:focus {
 .category-status.analysis-danger {
     background-color: #fee2e2;
 }
-
-
-/* Empty Budget Message */
-
+ 
 .analysis-empty {
     background-color: #f8fafc;
     border: 1px dashed #cbd5e1;
@@ -945,10 +842,7 @@ select:focus {
 .analysis-empty p {
     color: #64748b;
 }
-
-
-/* Spending Without a Budget */
-
+ 
 .unbudgeted-section {
     margin-top: 25px;
     padding: 20px;
@@ -985,12 +879,7 @@ select:focus {
     padding: 15px 0;
     color: #1e293b;
 }
-
-
-/* ===================================
-   RESPONSIVE DESIGN
-   =================================== */
-
+ 
 @media (max-width: 1000px) {
 
     .summary-grid {
@@ -1107,20 +996,13 @@ select:focus {
         grid-template-columns: 1fr;
     }
 }
-
-/* ===================================
-   STEP 10.1 - SPENDING CHARTS
-   =================================== */
-
+ 
 .chart-description {
     color: #64748b;
     font-size: 14px;
     margin-bottom: 20px;
 }
-
-
-/* Total Spending */
-
+ 
 .chart-total {
     background-color: #eff6ff;
     border: 1px solid #dbeafe;
@@ -1140,10 +1022,7 @@ select:focus {
     font-size: 30px;
     margin: 10px 0 0;
 }
-
-
-/* Chart Layout */
-
+ 
 .spending-chart-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1166,19 +1045,13 @@ select:focus {
     margin: 0 0 20px;
     text-align: center;
 }
-
-
-/* Chart Size */
-
+ 
 .chart-canvas-container {
     position: relative;
     width: 100%;
     height: 320px;
 }
-
-
-/* Category Breakdown */
-
+ 
 .spending-breakdown {
     margin-top: 25px;
 }
@@ -1203,10 +1076,7 @@ select:focus {
     color: #1e40af;
     font-weight: bold;
 }
-
-
-/* Empty State */
-
+ 
 .chart-empty {
     background-color: #f8fafc;
     border: 1px dashed #cbd5e1;
@@ -1218,10 +1088,7 @@ select:focus {
 .chart-empty p {
     color: #64748b;
 }
-
-
-/* Tablet and Mobile Design */
-
+ 
 @media (max-width: 800px) {
 
     .spending-chart-grid {
@@ -1253,8 +1120,7 @@ select:focus {
     }
 
 }
-/* Average Monthly Spending */
-
+ 
 .average-description {
     color: #64748b;
     font-size: 14px;
@@ -1353,9 +1219,7 @@ select:focus {
 .average-table {
     min-width: 650px;
 }
-
-/* Mobile responsiveness */
-
+ 
 @media (max-width: 768px) {
 
     .average-summary-grid {
@@ -1367,16 +1231,13 @@ select:focus {
     }
 
 }
-/* Smart Spending Alerts */
-
+ 
 .alert-description {
     color: #64748b;
     font-size: 14px;
     margin-bottom: 20px;
 }
-
-/* Summary cards */
-
+ 
 .alert-summary-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1435,9 +1296,7 @@ select:focus {
 .alert-summary-new h3 {
     color: #2563eb;
 }
-
-/* Individual alert cards */
-
+ 
 .spending-alert-card {
     padding: 20px;
     border-radius: 10px;
@@ -1488,9 +1347,7 @@ select:focus {
     background: #fef3c7;
     color: #b45309;
 }
-
-/* Alert details */
-
+ 
 .alert-details-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1514,9 +1371,7 @@ select:focus {
     margin-top: 20px;
     margin-bottom: 0;
 }
-
-/* New spending categories */
-
+ 
 .new-spending-section {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
@@ -1547,9 +1402,7 @@ select:focus {
 .new-spending-row:last-child {
     border-bottom: none;
 }
-
-/* Information messages */
-
+ 
 .alert-information {
     background: #eff6ff;
     border: 1px solid #bfdbfe;
@@ -1578,9 +1431,7 @@ select:focus {
     color: #64748b;
     margin-top: 20px;
 }
-
-/* Mobile responsiveness */
-
+ 
 @media (max-width: 768px) {
 
     .alert-summary-grid {
@@ -1603,8 +1454,7 @@ select:focus {
         grid-template-columns: 1fr;
     }
 
-}
-/* Monthly Financial Trends */
+} 
 
 .trend-description {
     color: #64748b;
@@ -1617,8 +1467,7 @@ select:focus {
     font-size: 13px;
     margin-bottom: 20px;
 }
-
-/* Summary cards */
+ 
 
 .trend-summary-grid {
     display: grid;
@@ -1652,9 +1501,7 @@ select:focus {
 .trend-negative {
     color: #dc2626 !important;
 }
-
-/* Monthly chart */
-
+ 
 .trend-chart-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
@@ -1673,9 +1520,7 @@ select:focus {
     width: 100%;
     height: 350px;
 }
-
-/* Monthly breakdown table */
-
+ 
 .trend-table-title {
     font-size: 18px;
     margin-bottom: 15px;
@@ -1688,9 +1533,7 @@ select:focus {
 .trend-table td {
     padding: 15px;
 }
-
-/* Information messages */
-
+ 
 .trend-empty {
     background: #eff6ff;
     border: 1px solid #bfdbfe;
@@ -1715,9 +1558,7 @@ select:focus {
     color: #dc2626;
     font-size: 14px;
 }
-
-/* Mobile responsiveness */
-
+ 
 @media (max-width: 900px) {
 
     .trend-summary-grid {

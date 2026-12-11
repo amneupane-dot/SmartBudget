@@ -4,13 +4,7 @@
 if (!isset($pdo, $user_id, $start_date, $end_date)) {
     http_response_code(403);
     exit("Access denied.");
-}
-
-
-// ===================================
-// 1. Get spending by category
-// ===================================
-
+} 
 $chart_sql = "SELECT
                 c.category_name,
                 SUM(t.amount) AS total_spent
@@ -38,12 +32,7 @@ $chart_stmt->execute([
 ]);
 
 $chart_categories = $chart_stmt->fetchAll();
-
-
-// ===================================
-// 2. Prepare chart data
-// ===================================
-
+ 
 $chart_labels = [];
 $chart_amounts = [];
 
@@ -60,12 +49,7 @@ foreach ($chart_categories as $chart_category) {
     $chart_total +=
         (float)$chart_category["total_spent"];
 }
-
-
-// ===================================
-// 3. Chart colors
-// ===================================
-
+ 
 $chart_colors = [
     "#2563eb",
     "#16a34a",
@@ -78,9 +62,7 @@ $chart_colors = [
 ];
 
 ?>
-
-<!-- Spending Charts Section -->
-
+ 
 <section class="dashboard-panel spending-chart-section">
 
     <h3>Spending by Category</h3>
@@ -110,10 +92,7 @@ $chart_colors = [
         </div>
 
     <?php else: ?>
-
-
-        <!-- Total Spending -->
-
+ 
         <div class="chart-total">
 
             <span>Total Monthly Spending</span>
@@ -125,14 +104,9 @@ $chart_colors = [
             </h2>
 
         </div>
-
-
-        <!-- Charts -->
-
+ 
         <div class="spending-chart-grid">
-
-
-            <!-- Doughnut Chart -->
+ 
 
             <div class="spending-chart-card">
 
@@ -148,10 +122,7 @@ $chart_colors = [
                 </div>
 
             </div>
-
-
-            <!-- Bar Chart -->
-
+ 
             <div class="spending-chart-card">
 
                 <h4>Spending Comparison</h4>
@@ -168,9 +139,7 @@ $chart_colors = [
             </div>
 
         </div>
-
-
-        <!-- Category Breakdown Table -->
+ 
 
         <div class="spending-breakdown">
 
@@ -216,10 +185,7 @@ $chart_colors = [
                             <td>
 
                                 <span class="chart-color-dot"
-
-                                      style="background-color:
-                                      <?php echo $category_color; ?>;">
-
+                                  style="background-color: <?php echo $category_color; ?>;">
                                 </span>
 
                                 <?php echo htmlspecialchars(
@@ -286,9 +252,7 @@ $chart_colors = [
             in the table above.
 
         </p>
-
-
-        <!-- Load Chart.js -->
+ 
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
@@ -307,10 +271,7 @@ $chart_colors = [
 
                 return;
             }
-
-
-            // Get data from PHP
-
+ 
             const labels = <?php echo json_encode(
                 $chart_labels,
                 JSON_HEX_TAG |
@@ -327,9 +288,7 @@ $chart_colors = [
                 $chart_colors
             ); ?>;
 
-
-            // Format currency
-
+ 
             function formatMoney(amount) {
 
                 return "$" + Number(amount).toLocaleString(
@@ -340,12 +299,7 @@ $chart_colors = [
                     }
                 );
             }
-
-
-            // ===================================
-            // 4. Doughnut Chart
-            // ===================================
-
+ 
             new Chart(
 
                 document.getElementById(
@@ -360,18 +314,11 @@ $chart_colors = [
                         labels: labels,
 
                         datasets: [{
-
-                            data: amounts,
-
-                            backgroundColor: colors,
-
-                            borderColor: "#ffffff",
-
-                            borderWidth: 3,
-
-                            hoverOffset: 8
-
-                        }]
+                                    data: amounts,
+                                    backgroundColor: colors,
+                                    borderWidth: 0,
+                                     hoverOffset: 6
+                                     }]
 
                     },
 
@@ -422,12 +369,7 @@ $chart_colors = [
                 }
 
             );
-
-
-            // ===================================
-            // 5. Bar Chart
-            // ===================================
-
+ 
             new Chart(
 
                 document.getElementById(

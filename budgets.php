@@ -11,12 +11,11 @@ if (!isset($_SESSION["user_id"])) {
 $user_id = $_SESSION["user_id"];
 $error = "";
 
-// Create security token
+
 if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
-
-// Get expense categories
+ 
 $sql = "SELECT * FROM categories
         WHERE category_type = 'expense'
         ORDER BY category_name";
@@ -25,8 +24,7 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute();
 
 $categories = $stmt->fetchAll();
-
-// Create a new budget
+ 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Check security token
@@ -55,8 +53,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ? trim($_POST["budget_amount"]) : "";
 
     $budget_month = $month . "-01";
-
-    // Validate selected category
+ 
     $stmt = $pdo->prepare(
         "SELECT category_id FROM categories
          WHERE category_id = ?
@@ -65,8 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $stmt->execute([$category_id]);
     $valid_category = $stmt->fetch();
-
-    // Validate form
+ 
     if (!$valid_category) {
 
         $error = "Please select an expense category.";
@@ -89,8 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error = "Please enter a valid budget amount.";
 
     } else {
-
-        // Check for duplicate budget
+ 
         $sql = "SELECT budget_id FROM budgets
                 WHERE user_id = ?
                 AND category_id = ?
@@ -109,8 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $error = "A budget already exists for this category and month.";
 
         } else {
-
-            // Insert new budget
+ 
             $sql = "INSERT INTO budgets
                     (user_id, category_id,
                      budget_month, budget_amount)
@@ -141,8 +135,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 }
-
-// Get all budgets belonging to this user
+ 
 $sql = "SELECT
             b.budget_id,
             b.budget_month,
@@ -161,6 +154,7 @@ $stmt->execute([$user_id]);
 $budgets = $stmt->fetchAll();
 ?>
 
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -173,53 +167,75 @@ $budgets = $stmt->fetchAll();
     <title>Monthly Budgets - SmartBudget</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modern.css">
 </head>
 
-<body>
+<body class="modern-body">
 
-<div class="container budget-container">
+<?php require __DIR__ . "/sidebar.php"; ?>
 
-    <h1>SmartBudget</h1>
+<main class="modern-main">
 
-    <h2>Monthly Budget Management</h2>
 
-    <p>Set spending limits for your expense categories.</p>
+    <div class="modern-topbar">
+        <div>
+            <p class="modern-breadcrumb">
+                SmartBudget / Budgets
+            </p>
 
-    <?php if (isset($_GET["success"])): ?>
+            <h1 class="modern-page-title">
+                Monthly Budget Management
+            </h1>
 
-        <p class="success">
-            Budget created successfully!
-        </p>
+            <p class="modern-page-description">
+                Set spending limits for your expense categories.
+            </p>
+        </div>
+    </div>
 
-    <?php endif; ?>
 
-    <?php if (isset($_GET["updated"])): ?>
+    <div class="modern-form-panel budget-create-panel">
 
-        <p class="success">
-            Budget updated successfully!
-        </p>
+        <div class="modern-form-heading">
 
-    <?php endif; ?>
+            <h2>Create a Budget</h2>
 
-    <?php if (isset($_GET["deleted"])): ?>
+            <p>Choose a category and set your monthly spending limit.</p>
 
-        <p class="success">
-            Budget deleted successfully!
-        </p>
+        </div>
 
-    <?php endif; ?>
+        <?php if (isset($_GET["success"])): ?>
 
-    <?php if ($error != ""): ?>
+            <p class="success">
+                Budget created successfully!
+            </p>
 
-        <p class="error">
-            <?php echo htmlspecialchars($error); ?>
-        </p>
+        <?php endif; ?>
 
-    <?php endif; ?>
+        <?php if (isset($_GET["updated"])): ?>
 
-    <div class="budget-form-section">
+            <p class="success">
+                Budget updated successfully!
+            </p>
 
-        <h3>Create a Budget</h3>
+        <?php endif; ?>
+
+        <?php if (isset($_GET["deleted"])): ?>
+
+            <p class="success">
+                Budget deleted successfully!
+            </p>
+
+        <?php endif; ?>
+
+        <?php if ($error != ""): ?>
+
+            <p class="error">
+                <?php echo htmlspecialchars($error); ?>
+            </p>
+
+        <?php endif; ?>
+
 
         <form method="POST">
 
@@ -229,228 +245,256 @@ $budgets = $stmt->fetchAll();
                        $_SESSION["csrf_token"]
                    ); ?>">
 
-            <label for="category_id">
-                Expense Category
-            </label>
 
-            <select name="category_id"
-                    id="category_id"
-                    required>
+            <div class="modern-field">
 
-                <option value="">
-                    Select Category
-                </option>
+                <label for="category_id">
+                    Expense Category
+                </label>
 
-                <?php foreach ($categories as $category): ?>
+                <select name="category_id"
+                        id="category_id"
+                        required>
 
-                    <option value="<?php
-                        echo (int)$category["category_id"];
-                    ?>">
-
-                        <?php echo htmlspecialchars(
-                            $category["category_name"]
-                        ); ?>
-
+                    <option value="">
+                        Select Category
                     </option>
 
-                <?php endforeach; ?>
+                    <?php foreach ($categories as $category): ?>
 
-            </select>
+                        <option value="<?php
+                            echo (int)$category["category_id"];
+                        ?>">
 
-            <label for="budget_month">
-                Budget Month
-            </label>
+                            <?php echo htmlspecialchars(
+                                $category["category_name"]
+                            ); ?>
 
-            <input type="month"
-                   name="budget_month"
-                   id="budget_month"
-                   value="<?php echo date('Y-m'); ?>"
-                   required>
+                        </option>
 
-            <label for="budget_amount">
-                Budget Amount ($)
-            </label>
+                    <?php endforeach; ?>
 
-            <input type="number"
-                   name="budget_amount"
-                   id="budget_amount"
-                   min="0.01"
-                   max="99999999.99"
-                   step="0.01"
-                   placeholder="Example: 350.00"
-                   required>
+                </select>
 
-            <button type="submit">
-                Save Budget
-            </button>
+            </div>
+
+
+            <div class="modern-field">
+
+                <label for="budget_month">
+                    Budget Month
+                </label>
+
+                <input type="month"
+                       name="budget_month"
+                       id="budget_month"
+                       value="<?php echo date('Y-m'); ?>"
+                       required>
+
+            </div>
+
+
+            <div class="modern-field">
+
+                <label for="budget_amount">
+                    Budget Amount ($)
+                </label>
+
+                <input type="number"
+                       name="budget_amount"
+                       id="budget_amount"
+                       min="0.01"
+                       max="99999999.99"
+                       step="0.01"
+                       placeholder="Example: 350.00"
+                       required>
+
+            </div>
+
+
+            <div class="modern-form-actions">
+
+                <a href="dashboard.php"
+                   class="modern-cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="modern-save-btn">
+                    Save Budget
+                </button>
+
+            </div>
 
         </form>
 
     </div>
 
-    <h3>Your Monthly Budgets</h3>
 
-    <?php if (count($budgets) == 0): ?>
+    <div class="budget-list-panel">
 
-        <p>You have not created any budgets yet.</p>
+        <div class="modern-form-heading">
 
-    <?php else: ?>
+            <h2>Your Monthly Budgets</h2>
 
-        <div class="table-wrapper">
-
-            <table class="transaction-table">
-
-                <thead>
-                    <tr>
-                        <th>Month</th>
-                        <th>Category</th>
-                        <th>Budget Amount</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                <?php foreach ($budgets as $budget): ?>
-
-                    <tr>
-
-                        <td>
-                            <?php echo date(
-                                "F Y",
-                                strtotime($budget["budget_month"])
-                            ); ?>
-                        </td>
-
-                        <td>
-                            <?php echo htmlspecialchars(
-                                $budget["category_name"]
-                            ); ?>
-                        </td>
-
-                        <td class="budget-amount">
-                            $<?php echo number_format(
-                                (float)$budget["budget_amount"],
-                                2
-                            ); ?>
-                        </td>
-
-                        <td>
-
-                            <!-- Edit button -->
-
-                            <a class="edit-btn"
-                               href="edit_budget.php?id=<?php
-                                   echo (int)$budget["budget_id"];
-                               ?>">
-                                Edit
-                            </a>
-
-                            <!-- Delete button -->
-
-                            <button type="button"
-                                    class="delete-btn"
-                                    onclick="openBudgetDeleteModal(
-                                        <?php echo (int)$budget["budget_id"]; ?>
-                                    )">
-                                Delete
-                            </button>
-
-                        </td>
-
-                    </tr>
-
-                <?php endforeach; ?>
-
-                </tbody>
-
-            </table>
+            <p>View, edit or delete your existing budgets.</p>
 
         </div>
 
-    <?php endif; ?>
+        <?php if (count($budgets) == 0): ?>
 
-    <p>
-        <a href="dashboard.php">
-            Back to Dashboard
-        </a>
-    </p>
+            <p>You have not created any budgets yet.</p>
 
-</div>
+        <?php else: ?>
 
+            <div class="table-wrapper">
 
-<!-- Custom Delete Confirmation -->
+                <table class="transaction-table">
 
-<dialog id="budgetDeleteModal"
-        class="delete-modal"
-        aria-labelledby="budgetDeleteTitle"
-        aria-describedby="budgetDeleteDescription">
+                    <thead>
 
-    <div class="delete-icon">!</div>
+                        <tr>
+                            <th>Month</th>
+                            <th>Category</th>
+                            <th>Budget Amount</th>
+                            <th>Actions</th>
+                        </tr>
 
-    <h2 id="budgetDeleteTitle">
-        Delete Budget?
-    </h2>
+                    </thead>
 
-    <p id="budgetDeleteDescription">
-        Are you sure you want to delete this budget?
-        This action cannot be undone.
-        Your transactions will not be deleted.
-    </p>
+                    <tbody>
 
-    <form action="delete_budget.php" method="POST">
+                    <?php foreach ($budgets as $budget): ?>
 
-        <input type="hidden"
-               name="budget_id"
-               id="deleteBudgetId">
+                        <tr>
 
-        <input type="hidden"
-               name="csrf_token"
-               value="<?php echo htmlspecialchars(
-                   $_SESSION["csrf_token"]
-               ); ?>">
+                            <td>
+                                <?php echo date(
+                                    "F Y",
+                                    strtotime($budget["budget_month"])
+                                ); ?>
+                            </td>
 
-        <div class="modal-buttons">
+                            <td>
+                                <?php echo htmlspecialchars(
+                                    $budget["category_name"]
+                                ); ?>
+                            </td>
 
-            <button type="button"
-                    class="cancel-btn"
-                    onclick="closeBudgetDeleteModal()"
-                    autofocus>
-                Cancel
-            </button>
+                            <td class="budget-amount">
 
-            <button type="submit"
-                    class="confirm-delete-btn">
-                Yes, Delete
-            </button>
+                                $<?php echo number_format(
+                                    (float)$budget["budget_amount"],
+                                    2
+                                ); ?>
 
-        </div>
+                            </td>
 
-    </form>
+                            <td>
 
-</dialog>
+                                <a class="edit-btn"
+                                   href="edit_budget.php?id=<?php
+                                       echo (int)$budget["budget_id"];
+                                   ?>">
+                                    Edit
+                                </a>
 
+                                <button type="button"
+                                        class="delete-btn"
+                                        onclick="openBudgetDeleteModal(
+                                            <?php echo (int)$budget["budget_id"]; ?>
+                                        )">
+                                    Delete
+                                </button>
 
-<script>
+                            </td>
 
-    const budgetDeleteModal =
-        document.getElementById("budgetDeleteModal");
+                        </tr>
 
-    function openBudgetDeleteModal(budgetId) {
+                    <?php endforeach; ?>
 
-        document.getElementById(
-            "deleteBudgetId"
-        ).value = budgetId;
+                    </tbody>
 
-        budgetDeleteModal.showModal();
-    }
+                </table>
 
-    function closeBudgetDeleteModal() {
+            </div>
 
-        budgetDeleteModal.close();
-    }
+        <?php endif; ?>
 
-</script>
+    </div>
+ 
+
+    <dialog id="budgetDeleteModal"
+            class="delete-modal"
+            aria-labelledby="budgetDeleteTitle"
+            aria-describedby="budgetDeleteDescription">
+
+        <div class="delete-icon">!</div>
+
+        <h2 id="budgetDeleteTitle">
+            Delete Budget?
+        </h2>
+
+        <p id="budgetDeleteDescription">
+            Are you sure you want to delete this budget?
+            This action cannot be undone.
+            Your transactions will not be deleted.
+        </p>
+
+        <form action="delete_budget.php" method="POST">
+
+            <input type="hidden"
+                   name="budget_id"
+                   id="deleteBudgetId">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="<?php echo htmlspecialchars(
+                       $_SESSION["csrf_token"]
+                   ); ?>">
+
+            <div class="modal-buttons">
+
+                <button type="button"
+                        class="cancel-btn"
+                        onclick="closeBudgetDeleteModal()"
+                        autofocus>
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="confirm-delete-btn">
+                    Yes, Delete
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <script>
+
+        const budgetDeleteModal =
+            document.getElementById("budgetDeleteModal");
+
+        function openBudgetDeleteModal(budgetId) {
+
+            document.getElementById(
+                "deleteBudgetId"
+            ).value = budgetId;
+
+            budgetDeleteModal.showModal();
+        }
+
+        function closeBudgetDeleteModal() {
+
+            budgetDeleteModal.close();
+        }
+
+    </script>
+
+</main>
 
 </body>
 </html>

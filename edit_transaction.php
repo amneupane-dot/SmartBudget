@@ -10,16 +10,13 @@ if (!isset($_SESSION["user_id"])) {
 
 $user_id = $_SESSION["user_id"];
 $error = "";
-
-// Create security token if needed
+ 
 if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
-
-// Get the transaction ID
+ 
 $transaction_id = (int)($_GET["id"] ?? 0);
-
-// Find the transaction belonging to this user
+ 
 $sql = "SELECT * FROM transactions
         WHERE transaction_id = ?
         AND user_id = ?";
@@ -28,14 +25,12 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute([$transaction_id, $user_id]);
 
 $transaction = $stmt->fetch();
-
-// Check if the transaction exists
+ 
 if (!$transaction) {
     http_response_code(404);
     exit("Transaction not found.");
 }
-
-// Get all categories
+ 
 $sql = "SELECT * FROM categories
         ORDER BY category_type, category_name";
 
@@ -43,11 +38,9 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute();
 
 $categories = $stmt->fetchAll();
-
-// Update transaction when the form is submitted
+ 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-    // Check security token
+ 
     if (!hash_equals(
         $_SESSION["csrf_token"],
         $_POST["csrf_token"] ?? ""
@@ -59,8 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $amount = trim($_POST["amount"] ?? "");
     $description = trim($_POST["description"] ?? "");
     $date = $_POST["transaction_date"] ?? "";
-
-    // Check the selected category
+ 
     $stmt = $pdo->prepare(
         "SELECT category_id FROM categories
          WHERE category_id = ?"
@@ -68,13 +60,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $stmt->execute([$category_id]);
     $valid_category = $stmt->fetch();
-
-    // Check the date
+ 
     $date_object = DateTime::createFromFormat(
         "!Y-m-d", $date
     );
-
-    // Validate form information
+ 
     if (!$valid_category) {
 
         $error = "Please select a valid category.";
@@ -100,8 +90,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error = "Description is too long.";
 
     } else {
-
-        // Update the transaction in MySQL
+ 
         $sql = "UPDATE transactions
                 SET category_id = ?,
                     amount = ?,
@@ -120,13 +109,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $transaction_id,
             $user_id
         ]);
-
-        // Return to transaction history
+ 
         header("Location: transactions.php?updated=1");
         exit;
     }
-
-    // Keep entered values if validation fails
+ 
     $transaction["category_id"] = $category_id;
     $transaction["amount"] = $amount;
     $transaction["description"] = $description;
@@ -134,6 +121,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 
+x
 <!DOCTYPE html>
 <html lang="en">
 
@@ -154,125 +142,165 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <?php require __DIR__ . "/sidebar.php"; ?>
 
 <main class="modern-main">
+
     <div class="modern-topbar">
-    <div>
-        <p class="modern-breadcrumb">
-            SmartBudget / Transactions / Edit
-        </p>
 
-        <h1 class="modern-page-title">
-            Edit Transaction
-        </h1>
+        <div>
+            <p class="modern-breadcrumb">
+                SmartBudget / Transactions / Edit
+            </p>
 
-        <p class="modern-page-description">
-            Update your existing transaction details.
-        </p>
+            <h1 class="modern-page-title">
+                Edit Transaction
+            </h1>
+
+            <p class="modern-page-description">
+                Update your existing transaction details.
+            </p>
+        </div>
+
     </div>
-</div>
 
-<div class="modern-form-panel">
+    <div class="modern-form-panel">
 
-    <h1>SmartBudget</h1>
+        <div class="modern-form-heading">
 
-    <h2>Edit Transaction</h2>
+            <h2>Transaction Details</h2>
 
-    <p>Update your transaction information below.</p>
+            <p>Update your transaction information below.</p>
 
-    <?php if ($error != ""): ?>
+        </div>
 
-        <p class="error">
-            <?php echo htmlspecialchars($error); ?>
-        </p>
+        <?php if ($error != ""): ?>
 
-    <?php endif; ?>
+            <p class="error">
+                <?php echo htmlspecialchars($error); ?>
+            </p>
 
-    <form method="POST">
+        <?php endif; ?>
 
-        <input type="hidden"
-               name="csrf_token"
-               value="<?php echo htmlspecialchars(
-                   $_SESSION["csrf_token"]
-               ); ?>">
+        <form method="POST">
 
-        <label for="category_id">Category</label>
+            <input type="hidden"
+                   name="csrf_token"
+                   value="<?php echo htmlspecialchars(
+                       $_SESSION["csrf_token"]
+                   ); ?>">
+ 
 
-        <select name="category_id"
-                id="category_id"
-                required>
+            <div class="modern-field">
 
-            <?php foreach ($categories as $category): ?>
+                <label for="category_id">
+                    Category
+                </label>
 
-                <option
-                    value="<?php echo $category["category_id"]; ?>"
+                <select name="category_id"
+                        id="category_id"
+                        required>
 
-                    <?php
-                    if (
-                        $category["category_id"] ==
-                        $transaction["category_id"]
-                    ) {
-                        echo "selected";
-                    }
-                    ?>
-                >
+                    <?php foreach ($categories as $category): ?>
 
-                    <?php echo htmlspecialchars(
-                        ucfirst($category["category_type"]) .
-                        " - " .
-                        $category["category_name"]
-                    ); ?>
+                        <option
+                            value="<?php
+                                echo (int)$category["category_id"];
+                            ?>"
 
-                </option>
+                            <?php
+                            if (
+                                $category["category_id"] ==
+                                $transaction["category_id"]
+                            ) {
+                                echo "selected";
+                            }
+                            ?>
+                        >
 
-            <?php endforeach; ?>
+                            <?php echo htmlspecialchars(
+                                ucfirst($category["category_type"]) .
+                                " - " .
+                                $category["category_name"]
+                            ); ?>
 
-        </select>
+                        </option>
 
-        <label for="amount">Amount ($)</label>
+                    <?php endforeach; ?>
 
-        <input type="number"
-               name="amount"
-               id="amount"
-               min="0.01"
-               max="99999999.99"
-               step="0.01"
-               value="<?php echo htmlspecialchars(
-                   (string)$transaction["amount"]
-               ); ?>"
-               required>
+                </select>
 
-        <label for="description">Description</label>
+            </div>
 
-        <input type="text"
-               name="description"
-               id="description"
-               maxlength="255"
-               value="<?php echo htmlspecialchars(
-                   $transaction["description"] ?? ""
-               ); ?>">
+            <div class="modern-field">
 
-        <label for="transaction_date">Date</label>
+                <label for="amount">
+                    Amount ($)
+                </label>
 
-        <input type="date"
-               name="transaction_date"
-               id="transaction_date"
-               value="<?php echo htmlspecialchars(
-                   $transaction["transaction_date"]
-               ); ?>"
-               required>
+                <input type="number"
+                       name="amount"
+                       id="amount"
+                       min="0.01"
+                       max="99999999.99"
+                       step="0.01"
+                       value="<?php echo htmlspecialchars(
+                           (string)$transaction["amount"]
+                       ); ?>"
+                       required>
 
-        <button type="submit">
-            Update Transaction
-        </button>
+            </div>
 
-    </form>
+            <div class="modern-field">
 
-    <p>
-        <a href="transactions.php">
-            Cancel and Go Back
-        </a>
-    </p>
+                <label for="transaction_date">
+                    Transaction Date
+                </label>
 
-</div>
+                <input type="date"
+                       name="transaction_date"
+                       id="transaction_date"
+                       value="<?php echo htmlspecialchars(
+                           $transaction["transaction_date"]
+                       ); ?>"
+                       required>
+
+            </div>
+
+
+            <div class="modern-field">
+
+                <label for="description">
+                    Description (Optional)
+                </label>
+
+                <input type="text"
+                       name="description"
+                       id="description"
+                       maxlength="255"
+                       placeholder="Example: Groceries"
+                       value="<?php echo htmlspecialchars(
+                           $transaction["description"] ?? ""
+                       ); ?>">
+
+            </div>
+
+            <div class="modern-form-actions">
+
+                <a href="transactions.php"
+                   class="modern-cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="modern-save-btn">
+                    Update Transaction
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
 </main>
+
 </body>
 </html>
